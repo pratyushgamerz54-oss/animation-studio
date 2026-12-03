@@ -90,3 +90,9 @@ Do not install other repos the READMEs link to (for example the motion-skills pa
 - The user sends a voice (ElevenLabs) after getting the script. Always give a copy-paste VO block, plus a numbers-in-words version.
 - Facts must be sourced. Political topics stay neutral (both sides, no party symbols).
 - After each video, offer a title, description and hashtags.
+
+## 3 Dec 2026: story reels
+- User asked for Segment Zero-style 3D story reels; workflow in `skills/story-reel/SKILL.md`, study in `research/segment-zero.md`.
+- First reel: `reels-dec-2026/1950-world-cup/` (evidence + scene-wise script sent; waiting for the user's audio).
+- Audio rule: the reel is exactly as long as the user's audio; nothing is cut (no retakes removed either).
+- Cinematic-skill2: everything this session added was reverted (commit 9a2037b on its main); do not use or change that repo.

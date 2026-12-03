@@ -1,0 +1,21 @@
+# Evidence sheet: India and the 1950 FIFA World Cup (3 Dec 2026)
+
+**Why now:** YouTube's 2026 India year-end trends put the FIFA World Cup as India's No. 1 trending topic, ahead of IPL
+and the T20 World Cup ([Open](https://openthemagazine.com/india/fifa-world-cup-beats-ipl-on-youtubes-trending-topics-list-in-india-in-2026),
+[Business Today, 3 Dec 2026](https://www.businesstoday.in/amp/technology/news/story/youtube-india-trends-2026-mrbeast-tops-creator-list-as-fifa-tamil-nadu-polls-ipl-and-gta-vi-feature-among-trending-topics-571034-2026-12-03)).
+
+| # | Fact | Status | Sources |
+|---|---|---|---|
+| 1 | India qualified for the 1950 World Cup (Brazil) without playing: the other teams in its qualifying group (Burma, Philippines; some add Indonesia) withdrew | Verified (group list differs) | [Scroll](https://scroll.in/field/1024901/not-barefoot-but-cold-feet-the-events-that-led-to-indias-absence-at-1950-fifa-world-cup-in-brazil), [SI](https://www.si.com/soccer/2018/02/25/world-cup-countdown-17-weeks-go-did-india-drop-out-1950-because-they-refused-wear-boots) |
+| 2 | India then withdrew; AIFF's stated reason: disagreement over team selection and too little practice time | Verified | [Scroll](https://scroll.in/field/1024901/not-barefoot-but-cold-feet-the-events-that-led-to-indias-absence-at-1950-fifa-world-cup-in-brazil), [Khel Now](https://khelnow.com/football/indian-football-fifa-world-cup-why-india-did-not-play-the-1950-fifa-world-cup-202605) |
+| 3 | Trip estimated at about ₹1 lakh (another account: ~₹85,000) | Disputed figure → say "करीब एक लाख" | [The Bridge](https://thebridge.in/football/india-1950-fifa-world-cup-barefoot-myth-37804), [Kick90](https://kick90mins.com/1950-fifa-world-cup-india-barefoot-myth/) |
+| 4 | Organisers / FIFA offered to cover a large part of the travel cost (terms differ between accounts) | Partly verified → "मदद की पेशकश" | [The Bridge](https://thebridge.in/football/india-1950-fifa-world-cup-barefoot-myth-37804), [Striker Report](https://strikerreport.com/india-fifa-world-cup-1950-qualification-story/) |
+| 5 | The Olympics were seen as more important by AIFF at the time | Partly verified (historians' view) | [Khel Now](https://khelnow.com/football/indian-football-fifa-world-cup-why-india-did-not-play-the-1950-fifa-world-cup-202605), [The Bridge](https://thebridge.in/football/india-1950-fifa-world-cup-barefoot-myth-37804) |
+| 6 | "FIFA banned India for playing barefoot" is a popular story that historians call a myth | Verified (myth) | [The Bridge](https://thebridge.in/football/india-1950-fifa-world-cup-barefoot-myth-37804), [Scroll](https://scroll.in/field/1024901/not-barefoot-but-cold-feet-the-events-that-led-to-indias-absence-at-1950-fifa-world-cup-in-brazil), [SI](https://www.si.com/soccer/2018/02/25/world-cup-countdown-17-weeks-go-did-india-drop-out-1950-because-they-refused-wear-boots) |
+| 7 | 1948 London Olympics, 31 Jul 1948: France 2-1 India; most Indian players barefoot (one report: 8 of 11) | Verified | [Olympics.com](https://olympics.com/en/news/indian-football-team-national-olympics-history-1948-1952-1956-1960), [FFF](https://www.fff.fr/selection/matchs/3455-france-inde.html) |
+| 8 | Captain Talimeren Ao: "It's football, not bootball." | Verified (reported quote) | [Olympics.com](https://olympics.com/en/news/indian-football-team-national-olympics-history-1948-1952-1956-1960) |
+| 9 | 1952 Helsinki Olympics, 15 Jul 1952: Yugoslavia 10-1 India | Verified | [Olympedia](https://www.olympedia.org/results/33711), [Olympics.com](https://olympics.com/en/news/indian-football-team-national-olympics-history-1948-1952-1956-1960) |
+| 10 | After Helsinki, AIFF made boots compulsory (international matches; domestic from 1954 per ESPN) | Verified, year differs → no year in script | [NewsClick](https://www.newsclick.in/node/28889), [ESPN](https://global.espn.com/football/story/_/id/18177743/60-years-ago-today-india-melbourne-magic-created-history) |
+| 11 | India has not played a FIFA World Cup since | Verified (as of Dec 2026) | [Wikipedia](https://en.wikipedia.org/wiki/India_national_football_team) |
+
+Not used (not confirmed): a Sailen Manna quote on the barefoot story; the King George VI palace invitation (a rumour).
