@@ -9,7 +9,7 @@ The user writes in Hinglish (Hindi in Latin script). Reply the same way, short a
 ## 1. What to do as soon as the next session starts
 1. Check that the 6 skill repos (section 4) are available. If not, tell the user how to add them (section 4).
 2. The user will send reel audio. **Make the 6 reels** (section 3) with the pipeline in section 2.
-3. **Reel 4's voice is missing.** The user uploaded `reel3.mp3` twice (identical files, same md5). Ask for `reel4.mp3` (US midterms script).
+3. All 6 voices are in `reels-dec-2026/voices/` (reel4 arrived at the end of the session). Nothing is missing, so start making the reels.
 
 ## 2. Proven pipeline (used for the last 3 videos)
 Every video is a folder with:
@@ -38,7 +38,7 @@ Voices received so far, in `reels-dec-2026/voices/`. Phrase counts were measured
 | 1 | Delimitation, 543→850 seats | reel1.mp3 | 62.9 s | 21 |
 | 2 | GTA 6, $3.8 bn in 24 h | reel2.mp3 | 56.8 s | 19 |
 | 3 | Iran war cost to India | reel3.mp3 | 58.3 s | 21 |
-| 4 | US midterms → India | **missing** | – | – |
+| 4 | US midterms → India | reel4.mp3 | 47.5 s | 19 |
 | 5 | AI layoffs, 1.29 lakh | reel5.mp3 | 50.9 s | 21 |
 | 6 | Gaganyaan G1 / Vyommitra | reel6.mp3 | 59.5 s | 21 |
 
