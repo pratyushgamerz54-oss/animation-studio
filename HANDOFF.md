@@ -62,6 +62,13 @@ Cloned read-only in this session to `/home/user/pratyushgamerz54-oss/<repo>`:
 
 Do not install other repos the READMEs link to (for example the motion-skills packs or the explainroo/onetake repos) unless the user asks. The user said: no other repos.
 
+### Skills now live inside this repo (auto-load, no need to select the repos)
+Copied from the user's repos and pushed (3 Dec 2026). Each folder keeps its LICENSE:
+- `.claude/skills/animation-direction/`: from claude-animation-skill2 (MIT)
+- `.claude/skills/gbro-collage-broll/`: from gbro-collage-broll (MIT)
+- `.claude/skills/lemo-opuscar/`: skill wrapper from lemo-opuscar. Its `scripts/setup.sh` was changed to download the library from the **user's fork** `pratyushgamerz54-oss/lemo-opuscar` (not upstream lemomo-ai). The library's docs are CC BY-NC 4.0 and its code is MIT (see LICENSE).
+- `skill-references/`: reference material, not skills: mg-styles-15 (15 style prompts, template, rubric), motion-skills (README index), awesome-claude-video-skills (catalogue).
+
 **For the skills to auto-load in the next session**, the user must start the new session with these 6 repos selected (or add them to the "animation-studio" environment's Repositories list in claude.ai Settings). If they are not attached, clone them again read-only (they are public) and read each `SKILL.md` manually.
 
 ## 5. Environment notes
