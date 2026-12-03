@@ -22,10 +22,14 @@ When a step is big, hand it to a subagent (Agent tool, run in background, give i
 | **research** | topic shortlist, the story test, this skill's evidence rules | `evidence.md` with sources and status |
 | **script** | `evidence.md`, the formula below, user's style | `Voice-over/script.md`, scene-wise with emotions |
 | **production** (one per block of scenes if needed) | `world.js` / `toon.js` API, line timings, the shot list | `scenes.js` part + stills it checked |
+| **edit** | stills/renders, `timing.json`, captions, the rules below | pacing (something new every 2-4 s), cut points on the words, transitions (no crossfades), caption timing and spelling, mux + loudness |
 | **sfx / music** | `tools/sfx.json`, `timing.json`, `gen_audio.py` | new SFX / preset, `final_mix.wav` |
 | **qa** | the finished mp4 and `engine/qa.py` | the fix list (see step 6) |
 **Always use the agents (user, 3 Dec 2026: "agali baar se agent hi use karna taki itna time na lage")**: every reel runs research, script, production (split the shots across 2 agents when there are many), SFX and QA as subagents in the background, in parallel where they don't depend on each other (e.g. SFX preset while production renders). Only tiny fixes stay in the main session.
 Never two agents editing the same file at once.
+So the reel stays one piece: every agent gets the same rules (this skill, the look table, `toon.js` API), each agent owns
+its own files only (production A: shots 1-11, production B: shots 12-22, SFX: `gen_audio.py`), the director merges,
+renders stills of every shot and checks the joins, and QA must pass before sending.
 
 ## The flow (only one stop: the script)
 
