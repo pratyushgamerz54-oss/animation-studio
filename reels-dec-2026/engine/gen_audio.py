@@ -184,7 +184,7 @@ else:
     raise SystemExit('unknown preset')
 sec = np.ones(N); sec[(t >= MID0) & (t < MID1)] = .15
 sec *= np.clip(t / 1.2, .35, 1); sec *= np.clip((DUR - t) / 2.5, 0, 1) ** .7
-music = norm(music * np.convolve(sec, np.ones(2205) / 2205, mode='same'), .22)
+music = norm(music * (lambda x, K: (lambda c: (c[np.clip(np.arange(len(x)) + K - K // 2, 0, len(x))] - c[np.clip(np.arange(len(x)) - K // 2, 0, len(x))]) / K)(np.concatenate([[0], np.cumsum(x)])))(sec, 2205), .22)
 
 # ---------- place effects ----------
 L = np.zeros(N); R = np.zeros(N)
@@ -210,7 +210,7 @@ vo_src = os.path.join(ROOT, 'voice.mp3')
 raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', vo_src, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, '<i2').astype(np.float64) / 32768
 v = np.concatenate([np.zeros(int(LEAD * SR)), v]); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v = v / (np.abs(v).max() + 1e-9) * .9
-env = np.convolve(np.abs(v), np.ones(int(.25 * SR)) / int(.25 * SR), mode='same'); env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
+K = int(.25 * SR); cs = np.concatenate([[0], np.cumsum(np.abs(v))]); idx = np.arange(N); lo = np.clip(idx - K // 2, 0, N); hi = np.clip(idx + K - K // 2, 0, N); env = (cs[hi] - cs[lo]) / K; env = np.clip(env / (np.percentile(env, 95) + 1e-9), 0, 1)
 duck = 1 - .55 * env
 bedL, bedR = musL * duck * .75 + L * .55, musR * duck * .75 + R * .55
 write(os.path.join(ROOT, 'final_mix.wav'), np.stack([v + bedL, v + bedR], 1))
