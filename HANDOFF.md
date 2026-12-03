@@ -93,6 +93,18 @@ Do not install other repos the READMEs link to (for example the motion-skills pa
 
 ## 3 Dec 2026: story reels
 - User asked for Segment Zero-style 3D story reels; workflow in `skills/story-reel/SKILL.md`, study in `research/segment-zero.md`.
-- First reel: `reels-dec-2026/1950-world-cup/` (evidence + scene-wise script sent; waiting for the user's audio).
+- First reel: `reels-dec-2026/1950-world-cup/` (evidence + script) → built as **`reels-dec-2026/reel7/`** from the user's 7 audio parts
+  (`reel7/audio_parts/`, joined in order into `voice.wav`, 127.95 s, nothing cut; reel = 129.89 s with lead + end card).
+- Reel 7 status (3 Dec 2026, end of session): scenes, world, toon kit, story music preset, description (`DESCRIPTIONS.md`),
+  credits done and pushed. If `reel7/reel7.mp4` is not in the repo yet, finish it in this order (from `reels-dec-2026/`):
+  1. `node engine/render.js reel7` (≈20-40 min) → `video_only.mp4`
+  2. `python3 engine/gen_audio.py reel7 story` → `final_mix.wav`
+  3. mux: `ffmpeg -y -i reel7/video_only.mp4 -i reel7/final_mix.wav -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart reel7/reel7.mp4`
+  4. `python3 engine/qa.py reel7`, look at `reel7/qa/cuts.jpg` + `flags.jpg`, fix every issue, re-render
+  5. send the reel to the user (SendUserFile), add a STYLE-LOG row, commit + push (`voice.wav`, `video_only.mp4`, wavs, `qa/` are git-ignored; `voice.wav` can be rebuilt from `audio_parts/` with ffmpeg concat).
+- User's rules added 3 Dec 2026 (all in `skills/story-reel/SKILL.md`):
+  - check before sending: no ghosting/blending (no crossfades between different shots), no flicker, no weird character moves (poses ease, objects never pop in mid-frame); `engine/qa.py` + a look at the frames.
+  - big work → separate agents (research, script, production, SFX, QA); the main session directs and checks.
+  - keep improving: after each reel add learnings to `reels-dec-2026/LEARNINGS.md` and fold fixes into the skill/engine.
 - Audio rule: the reel is exactly as long as the user's audio; nothing is cut (no retakes removed either).
 - Cinematic-skill2: everything this session added was reverted (commit 9a2037b on its main); do not use or change that repo.
