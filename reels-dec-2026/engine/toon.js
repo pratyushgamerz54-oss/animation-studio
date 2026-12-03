@@ -154,6 +154,15 @@ const TOON = (() => {
         body.rotation.x = p.lean || 0; body.rotation.z = p.tilt || 0;
         head.rotation.set(p.nod || 0, p.yaw || 0, p.headTilt || 0);
         sweat.visible = !!p.sweat; if (p.sweat) sweat.position.y = .22 - ((NOW * .6) % 1) * .18;
+        /* smoothing: no limb or head may jump in one frame (a pose switch eases in over ~0.15 s).
+           State is kept per scene, so two scenes drawn in one transition frame don't fight; a seek or a new scene snaps. */
+        if (p.snap !== true) {
+          const R = [legs[0].rotation, legs[1].rotation, arms[0].rotation, arms[1].rotation, body.rotation, head.rotation], v = [];
+          R.forEach(r => v.push(r.x, r.y, r.z));
+          const key = typeof SCENE_I === 'number' ? SCENE_I : 0, st = (this._st || (this._st = {}))[key];
+          if (st && NOW >= st.now && NOW - st.now < .12) { const k = NOW === st.now ? 0 : 1 - Math.exp(-(NOW - st.now) * 14); for (let i = 0; i < v.length; i++) v[i] = st.v[i] + (v[i] - st.v[i]) * k; }
+          R.forEach((r, i) => r.set(v[i * 3], v[i * 3 + 1], v[i * 3 + 2])); this._st[key] = {now: NOW, v};
+        }
         if (p.face) this.setFace(p.face, p.mouth || 0, p.look || 0);
       }};
     return api;

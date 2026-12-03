@@ -13,6 +13,20 @@ All rules of this repo's `CLAUDE.md` and the user's notes still apply: Hinglish 
 facts, neutral politics, no party flags or logos, free tools only, no Composio (Claude's own WebSearch / web-fetch),
 **the user's audio is never cut, sped up or slowed, not even a retake: the reel is exactly as long as the audio** (user, 3 Dec 2026: "usko katna mat jitna der ka hai itna hi der ka bana reel"), credit every licence.
 
+## Team: split the work into agents when it is big
+User (3 Dec 2026): "kaam jyada ho rha hai to alag alag agent bana lo, script ke liye alag, research ke liye alag,
+production ke liye alag, sfx ke liye alag". The main session stays the **director**: it decides, merges and checks.
+When a step is big, hand it to a subagent (Agent tool, run in background, give it the exact files and rules):
+| Agent | Gets | Returns |
+|---|---|---|
+| **research** | topic shortlist, the story test, this skill's evidence rules | `evidence.md` with sources and status |
+| **script** | `evidence.md`, the formula below, user's style | `Voice-over/script.md`, scene-wise with emotions |
+| **production** (one per block of scenes if needed) | `world.js` / `toon.js` API, line timings, the shot list | `scenes.js` part + stills it checked |
+| **sfx / music** | `tools/sfx.json`, `timing.json`, `gen_audio.py` | new SFX / preset, `final_mix.wav` |
+| **qa** | the finished mp4 and `engine/qa.py` | the fix list (see step 6) |
+Small jobs stay in the main session (an agent starts cold, so it is not worth it for a 5-minute task).
+Never two agents editing the same file at once.
+
 ## The flow (only one stop: the script)
 
 ### 1. Topic (do it yourself, don't ask)
@@ -50,16 +64,24 @@ differ between sources are said as "करीब / अंदाज़न" or lef
 - Send with: topic + why it is trending (sources), title idea. Then **stop and wait for the audio**.
 
 ### 4. Audio arrives
-- ElevenLabs audio: no tests, no clean-up; only Whisper words.
+- Several parts (scene1.mp3, script2.mp3, …): join them in order with ffmpeg concat into `voice.wav`, nothing trimmed.
+  Keep the originals in `reelN/audio_parts/`.
+- ElevenLabs audio: no tests, no clean-up; only the words.
 - The user's own recording: keep the original; make a separate cleaned copy with ffmpeg (highpass 70 Hz, `afftdn`
   denoise, gentle EQ and de-ess, light compression), same length to the sample; before/after for the user.
-- Word timing: local faster-whisper (`pip install faster-whisper`, model medium, word timestamps) or
+- Word timing: **ElevenLabs Scribe** through the proxy (`POST https://api.elevenlabs.io/v1/speech-to-text`, header
+  `xi-api-key: dummy`, `model_id=scribe_v1`, `language_code=hin`, `timestamps_granularity=word`): fast and good Hindi.
+  Then write `data/vo.js` (Latin words in Devanagari, nuktas fixed). Fallback: local faster-whisper (very slow on CPU) (`pip install faster-whisper`, model medium, word timestamps) or
   `reels-dec-2026/engine/align.py`; compare with the script, fact-check any new claim.
 
 ### 5. Build (no more approvals)
 Engine: `reels-dec-2026/engine/` (three.js + canvas, `core.js` word-anchored scenes, `render.js` Playwright
-frame capture, `gen_audio.py`, `align.py`). Copy it to `reels-dec-2026/<slug>/engine/` and extend it; Blender `bpy` for
-hero models, exported as GLB.
+frame capture, `gen_audio.py`, `align.py`, `qa.py`) and the toon kit **`engine/toon.js`** (`TOON.person()` with 11
+expressions and poses, `M()` outlined toon meshes, `canvasPlane()` props with text, `drawDOF()` focus layers, `rain()`).
+A reel is `reels-dec-2026/reelN/` with `index.html`, `world.js` (sets, built once in `buildWorld()`), `scenes.js`
+(shots anchored to spoken phrases with `at`, `s.w('phrase')` for timing inside a shot), `data/vo.js`.
+Example to copy: **`reels-dec-2026/reel7/`** (1950 World Cup). Check stills with
+`node engine/render.js reelN --stills 6,10.5,...` and look at them before the full render.
 
 **Our look ("Archive toons"), different from the reference.** Story reels are stylised on purpose (user, 3 Dec
 2026: "waisi hi video banani hai"); realistic Blender 3D is for documentaries, not for these reels. Real named people are never drawn as toon likenesses: they stay generic
@@ -67,9 +89,11 @@ hero models, exported as GLB.
 | Part | Rule |
 |---|---|
 | Format | **1080×1920, 30 fps** (reference is 720p: we beat it), H.264 CRF 18 |
-| Characters | Our own kit in `skills/story-reel/kit/` (build on the first reel, reuse after): round head with a small nose and visible ears, oval eyes with eyelids, thick brows; tapered body in era clothes (kurta, uniform, jersey) with separate arms (hands as mittens), short legs with shoes; toon shading (3-step ramp) + inverted-hull outline (dark brown, not black). 10 expressions via face texture swap (neutral, smile, laugh, angry, shock, sad, smug, sweat, sleepy, thinking). Simple rigs: walk, point, shrug, jump, sit, talk (mouth flap on Whisper words). Never the bean/pill body, round blank face or stick limbs of the reference |
+| Characters | Our own kit in `reels-dec-2026/engine/toon.js` (reuse and extend it): round head with a small nose and visible ears, oval eyes with eyelids, thick brows; tapered body in era clothes (kurta, uniform, jersey) with separate arms (hands as mittens), short legs with shoes; toon shading (3-step ramp) + inverted-hull outline (dark brown, not black). 10 expressions via face texture swap (neutral, smile, laugh, angry, shock, sad, smug, sweat, sleepy, thinking). Simple rigs: walk, point, shrug, jump, sit, talk (mouth flap on Whisper words). Never the bean/pill body, round blank face or stick limbs of the reference |
 | World | Low-poly, per film from CC0 kits (Kenney, Quaternius, Poly Pizza; licence in `assets/CREDITS.md`) or built in code; era-correct props |
 | Light | warm key + cool rim, soft shadows, sky gradient, bloom only on the brightest bits, roughness ≥ 0.45; one dominant colour per film |
+| Transitions | **no crossfades between different shots** (they make double images = ghosting). Use a hard `cut`, `whip`, `zoomin`, `iris`, `tear`, `burn`; no `match`/dissolve unless both frames are the same shot. No `glitch` on story reels (reads as flicker) |
+| Movement | no limb, head or object may jump in one frame: `person.pose()` eases every rotation (~0.15 s), objects enter from outside the frame or with a scale pop, never just appear in the middle; walk → stop eases out |
 | Camera | **one continuous camera** per section along a spline (push, crane, orbit-stop); a **focus pull** in every shot (BokehPass), a hard cut only for a big time/place jump; something new every 2-4 s |
 | Explaining | cutaways (cut the ground/wall open), exploded views, hologram replays, objects with faces for science, a map table for geography; facts written **on props** (newspaper, calendar, ticket, scoreboard, file stamp) |
 | Captions | one word (or 2 short words) at a time, centre-low, bold Devanagari (Teko / Hind Bold), white with a soft dark shadow, from the Whisper words |
@@ -79,9 +103,18 @@ hero models, exported as GLB.
 **Order of work:** character kit / world → **1 still per scene** (look check with Read) → **animatic** at 540×960,
 10 fps on the real audio → fix list → **final render** → sound mix → mux → checks.
 
-### 6. Checks before sending
-Contact sheet every 5 s (look at it), audio is the original length, captions on time (±3 frames), no text cut off
-in the 9:16 safe area, no logo/flag/real-person likeness, loudness -14 LUFS, file plays (ffprobe), licences listed.
+### 6. Checks before sending (never send before these pass)
+User (3 Dec 2026): "ghosting, blending, flickering aur character koi ajeeb harkat nhi na karega... ye check kar ke hi bhejna".
+1. `python3 engine/qa.py reelN` on the final mp4. It finds one-frame **flicker**/pops, **jumps** inside a shot (snapping
+   limbs, popping objects, camera jerks), **ghosting** at cuts, black and frozen frames, length vs voice, loudness
+   and true peak. It writes `reelN/qa/report.txt`, `cuts.jpg` (frames around every cut) and `flags.jpg`.
+2. Look at `cuts.jpg` and `flags.jpg` yourself (Read). Every "issue" is fixed and re-rendered (`render.js --from/--to`
+   for a part is fine for testing); a "check" note is fine only if it is an intended hit (stamp, impact).
+3. Also look: a contact sheet every 5 s; characters face the right way, feet on the ground, no limb through the body or
+   a prop, nothing cut off in the 9:16 safe area, captions on time (±3 frames), Devanagari spelling (nuktas),
+   no logo/flag/real-person likeness, licences listed.
+4. Audio is the original length (the voice is never cut), loudness -14 LUFS, -1 dBTP, file plays (ffprobe).
+Tell the user in one line what was checked when sending.
 
 ### 7. Deliver
 Send the reel the moment it is ready (SendUserFile), then title / description / hashtags / sources / credits in
@@ -90,3 +123,8 @@ Send the reel the moment it is ready (SendUserFile), then title / description / 
 ## Time
 First reel (character kit + world): about a day of work. After that a reel takes about 4-6 hours, render about 1 hour
 on CPU.
+
+## Keep improving (user, 3 Dec 2026: "time time change karte rehna taki aur badhiya work kar ske")
+After every reel, add what was learned to `reels-dec-2026/LEARNINGS.md` (what went wrong, the fix, a better trick),
+and fold real improvements into this skill, `engine/toon.js`, `engine/qa.py` or `gen_audio.py`, so the next reel starts
+from the better version. Commit and push them with the reel.

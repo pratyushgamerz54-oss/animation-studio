@@ -351,7 +351,8 @@ function captions(g) {
 /* ---------- transitions ---------- */
 const TR = .5;
 const sceneAt = g => { for (let i = 0; i < S.length; i++) if (g < starts[i] + S[i].dur) return i; return S.length - 1; };
-function drawScene(i, t, c) { ctx = c; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+let SCENE_I = 0;
+function drawScene(i, t, c) { ctx = c; SCENE_I = i; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   c.clearRect(0, 0, W, H); NOWS = t; S[i].draw(clamp(t, 0, S[i].dur), S[i].dur, S[i]); c.restore(); }
 let NOWS = 0;
 function composite(type, k) {

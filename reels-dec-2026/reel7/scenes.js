@@ -72,7 +72,7 @@ const S7 = [
     pop(540, 520, P(t, s.w('बिना') - .1, .35), () => { card(0, 0, 640, 130, 1, (x, y, w, h) => T('बिना एक भी मैच खेले', w / 2 + x, y + 88, 60, K7.ink, {a: 'center', f: F.bold, w: 800})); });
   }},
 /* 1 refusal: WITHDRAWN stamp on the telegram */
-{ at: 'लेकिन हैरानी', tin: 'match', tr: .4, noHud: true, sfx: [['हैरानी', 'whoosh'], ['मना', 'stamp'], ['मना', 'impact_big']],
+{ at: 'लेकिन हैरानी', tin: 'cut', noHud: true, sfx: [['हैरानी', 'whoosh'], ['मना', 'stamp'], ['मना', 'impact_big']],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('night');
     const tm = s.w('मना', 3); WD.tgStamp.visible = t > tm; if (t > tm) WD.tgStamp.scale.setScalar(lerp(1.6, 1, eo(P(t, tm, .15))));
     const k = io(t / d); look([lerp(.9, 0, k), lerp(2.6, 3.1, k), lerp(1.6, .9, k)], [0, 1.2, -.45], lerp(34, 30, k));
@@ -108,7 +108,7 @@ const S7 = [
     chapter('ग्रुप 10 · क्वालिफ़ाइंग', 1); symb();
   }},
 /* 5 others withdraw one by one; India gets the ticket */
-{ at: 'धीरे-धीरे', tin: 'match', tr: .4, noHud: true, src: 'Scroll · Sports Illustrated', sfx: [[.2, 'impact_small'], [1.1, 'impact_small'], [2.0, 'impact_small'], ['टिकट', 'cash'], ['टिकट', 'swell', 1.2]],
+{ at: 'धीरे-धीरे', tin: 'cut', noHud: true, src: 'Scroll · Sports Illustrated', sfx: [[.2, 'impact_small'], [1.1, 'impact_small'], [2.0, 'impact_small'], ['टिकट', 'cash'], ['टिकट', 'swell', 1.2]],
   draw(t, d, s) { sky('#2a2018', '#0e0b09'); resetMap();
     const tt = s.w('टिकट', d - 2), k = io(t / d);
     ['बर्मा', 'फ़िलीपींस', 'इंडोनेशिया'].forEach((n, i) => { const g = WD.tokens[n], a = eo(P(t, .2 + i * .9, .5)); g.rotation.z = a * 1.5; g.position.y = 1.17 + Math.sin(a * Math.PI) * .2 - a * .05; g.userData.lab.material.opacity = 1 - a * .85; });
@@ -134,7 +134,7 @@ const S7 = [
     chapter('मशहूर कहानी', P(t, .2, .5), '#e0b04a'); T('प्रतीकात्मक किरदार', 1032, 1840, 24, 'rgba(60,40,20,.7)', {a: 'right', w: 600}); symb();
   }},
 /* 7 FIFA asks for boots; player wants to play barefoot */
-{ at: 'कहा जाता है', tin: 'match', tr: .4, noHud: true, sfx: [['FIFA', 'impact_small'], ['जूते', 'paper'], ['नंगे', 'whoosh'], ['नंगे', 'impact']],
+{ at: 'कहा जाता है', tin: 'cut', noHud: true, sfx: [['FIFA', 'impact_small'], ['जूते', 'paper'], ['नंगे', 'whoosh'], ['नंगे', 'impact']],
   draw(t, d, s) { sky('#e9d2a6', '#b99a66'); resetPitch('myth'); WD.ind.forEach((p, i) => { p.root.visible = i === 1; });
     const pl = WD.ind[1]; pl.root.position.set(-1.1, 0, -2.4); pl.root.rotation.y = .9; const o = WD.officer; o.root.visible = true; o.root.position.set(1.3, 0, -2.6); o.root.rotation.y = -1.2;
     const tj = s.w('जूते', 2.5), tn = s.w('नंगे पैर', 5.5);
@@ -148,7 +148,7 @@ const S7 = [
     bigWord('नंगे पैर?', 540, 560, 130, P(t, tn, .35), K7.cream);
   }},
 /* 8 MID HOOK: freeze, "सच्चाई कुछ और थी" — MYTH stamp */
-{ at: 'सुनने में', tin: 'match', tr: .3, noHud: true, sfx: [[0, 'whoosh'], ['सच्चाई', 'braam'], ['सच्चाई', 'impact_big'], ['और थी', 'glitch']],
+{ at: 'सुनने में', tin: 'cut', noHud: true, sfx: [[0, 'whoosh'], ['सच्चाई', 'braam'], ['सच्चाई', 'impact_big'], ['और थी', 'glitch']],
   draw(t, d, s) { sky('#e9d2a6', '#b99a66'); resetPitch('myth'); WD.ind.forEach((p, i) => { p.root.visible = i === 1; });
     const pl = WD.ind[1]; pl.root.position.set(-1.1, 0, -2.4); pl.root.rotation.y = .9; pl.pose({face: 'proud', ...TOON.CROSS}); const o = WD.officer; o.root.visible = true; o.root.position.set(1.3, 0, -2.6); o.root.rotation.y = -1.2; o.pose({face: 'shock', armR: [-1, -.2], armL: [-1, .2]});
     WD.bootBox.visible = true; WD.bootBox.position.set(.25, 1.05, -2.45); WD.bootBox.rotation.y = -1.2; WD.lid.rotation.x = -1.6;
@@ -161,7 +161,7 @@ const S7 = [
     bigWord('सच्चाई कुछ और', 540, 860, 92, P(t, ts + .3, .35), K7.gold);
   }},
 /* 9 LONDON 1948: rain, barefoot players walk out, against France */
-{ at: 'दरअसल', tin: 'glitch', noHud: true, src: 'Olympics.com · FFF', sfx: [[0, 'wind', 6], ['1948', 'impact'], ['लंदन', 'crowd', 4], ['नंगे', 'whoosh'], ['उतरे', 'impact_small']],
+{ at: 'दरअसल', tin: 'whip', noHud: true, src: 'Olympics.com · FFF', sfx: [[0, 'wind', 6], ['1948', 'impact'], ['लंदन', 'crowd', 4], ['नंगे', 'whoosh'], ['उतरे', 'impact_small']],
   draw(t, d, s) { sky('#7d8a96', '#4b5560'); resetPitch('london');
     const k = io(t / d), tn = s.w('नंगे पैर', 4.5);
     WD.ind.forEach((p, i) => { p.root.position.set(-6 + i * 1.6 + eo(P(t, .3, d)) * 5, 0, -3.5 - i * .5); p.root.rotation.y = 1.4; p.pose({walk: t * 6 + i, face: 'proud', swing: .5}); });
@@ -172,7 +172,7 @@ const S7 = [
     bigWord('1948', 540, 520, 170, P(t, s.w('1948', .4), .35) * (t < tn ? 1 : 1 - P(t, tn, .3)), K7.cream);
   }},
 /* 10 tough match: France 2-1 India on the scoreboard */
-{ at: 'और उन्होंने', tin: 'match', tr: .4, noHud: true, src: 'Olympics.com: 31 जुलाई 1948, फ़्रांस 2–1 भारत', sfx: [[.3, 'whoosh'], [1.2, 'impact_small'], ['टक्कर', 'impact'], ['टक्कर', 'crowd', 2.5]],
+{ at: 'और उन्होंने', tin: 'cut', noHud: true, src: 'Olympics.com: 31 जुलाई 1948, फ़्रांस 2–1 भारत', sfx: [[.3, 'whoosh'], [1.2, 'impact_small'], ['टक्कर', 'impact'], ['टक्कर', 'crowd', 2.5]],
   draw(t, d, s) { sky('#7d8a96', '#4b5560'); resetPitch('london');
     const k = io(t / d), tk = s.w('टक्कर', 3);
     WD.ind.forEach((p, i) => { p.root.position.set(-1.5 + i * 1.3 + Math.sin(t * 2 + i) * .4, 0, -5 - i * .7); p.root.rotation.y = .4; p.pose({walk: t * 9 + i * 2, face: 'angry', swing: .7}); });
@@ -201,7 +201,7 @@ const S7 = [
     dof(lerp(2, 6, k), 4); chapter('1950', 1); symb(); qmarks(t, P(t, tq - .2, 1.2));
   }},
 /* 13 the cost: about ₹1 lakh */
-{ at: 'सबसे बड़ी', tin: 'match', tr: .4, noHud: true, src: 'The Bridge · Scroll (ख़र्च का अनुमान अलग-अलग बताया गया है)', sfx: [['ख़र्च', 'paper'], ['एक लाख', 'cash'], ['एक लाख', 'impact']],
+{ at: 'सबसे बड़ी', tin: 'cut', noHud: true, src: 'The Bridge · Scroll (ख़र्च का अनुमान अलग-अलग बताया गया है)', sfx: [['ख़र्च', 'paper'], ['एक लाख', 'cash'], ['एक लाख', 'impact']],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('day');
     const tk = s.w('ख़र्च', 3), tl = s.w('एक लाख', 4.5); WD.bill.visible = t > tk - .3; WD.bill.position.set(-.55, 1.197 + (1 - eo(P(t, tk - .3, .5))) * .6, .32);
     WD.official.pose({face: t > tl ? 'shock' : 'worried', armR: [-.7, -.2], armL: [-.7, .2], nod: -.35, sweat: t > tl});
@@ -221,7 +221,7 @@ const S7 = [
     card(540, 520, 700, 150, P(t, s.w('पक्का', 3.5), .4), (x, y, w, h) => T('फ़ैसला: ?', x + w / 2, y + 100, 74, K7.red, {a: 'center', f: F.bold, w: 800}), .04);
   }},
 /* 15 preparation questions; Olympics mattered more than the World Cup */
-{ at: 'टीम की तैयारी', tin: 'match', tr: .4, noHud: true, src: 'AIFF का कारण: टीम चयन, कम प्रैक्टिस · Khel Now · The Bridge', sfx: [['तैयारी', 'paper'], ['ओलंपिक', 'swell', 1], ['ओलंपिक', 'impact_small'], ['ज़्यादा', 'whoosh'], ['अहमियत', 'impact']],
+{ at: 'टीम की तैयारी', tin: 'cut', noHud: true, src: 'AIFF का कारण: टीम चयन, कम प्रैक्टिस · Khel Now · The Bridge', sfx: [['तैयारी', 'paper'], ['ओलंपिक', 'swell', 1], ['ओलंपिक', 'impact_small'], ['ज़्यादा', 'whoosh'], ['अहमियत', 'impact']],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('day');
     const to = s.w('ओलंपिक को', 3.5), tz = s.w('ज़्यादा', 5);
     const fall = eo(P(t, tz, 1)); WD.wcNote.position.set(-3.1, 2.2 - fall * 2.0, -3.44 + fall * .4); WD.wcNote.rotation.set(fall * -1.2, 0, .08 + fall * 1.4);
@@ -249,7 +249,7 @@ const S7 = [
     WD.bench.visible = true; WD.bench.position.set(0, 0, 1); WD.bootBox.visible = true; WD.bootBox.position.set(-.5, .66, 1); WD.bootBox.rotation.y = 0;
     const tj = s.w('जूते', 2); WD.lid.rotation.x = -eo(P(t, tj - .3, .7)) * 1.9;
     WD.ind.forEach((p, i) => { p.root.visible = i === 2; }); const pl = WD.ind[2]; pl.root.position.set(1.2, 0, 1.6); pl.root.rotation.y = -.7; pl.pose({face: t > tj ? 'thinking' : 'sad', armL: [-.9, .3]});
-    X.indB.root.visible = t > d * .55; X.indB.root.position.set(lerp(-4, -1.8, eo(P(t, d * .55, 1.2))), 0, 2.2); X.indB.root.rotation.y = 1.2; X.indB.pose({walk: t * 7, face: 'proud'});
+    X.indB.root.visible = t > d * .55; X.indB.root.position.set(lerp(-8, -1.8, eo(P(t, d * .55, 1.6))), 0, 2.2); X.indB.root.rotation.y = 1.2; X.indB.pose({walk: t * 7, face: 'proud'});
     const k = io(t / d); camPath([[-2.6, 1.6, 4.6], [-1.2, 1.4, 4.2], [.4, 2.0, 6.4]], [[-.5, .8, 1], [-.4, .8, 1.2], [-.4, 1.1, 1.4]], k, lerp(34, 40, k));
     if (t > tj) glowAt(lerp(560, 520, k), lerp(1020, 1000, k), 300, '255,220,150', .35 * P(t, tj, .6));
     dof(lerp(6, 4, k), 0); chapter('हेलसिंकी के बाद', 1, '#8ec4f0'); symb();
@@ -262,7 +262,7 @@ const S7 = [
     dof(3, 6); chapter('आज', P(t, .2, .5), '#e8b84a'); symb();
   }},
 /* 19 boots came, the chance never returned */
-{ at: 'जूते तो', tin: 'match', tr: .5, noHud: true, sfx: [['आ गए', 'impact_small'], ['वापस', 'swell', 1.2], ['नहीं आया', 'impact_big']],
+{ at: 'जूते तो', tin: 'cut', noHud: true, sfx: [['आ गए', 'impact_small'], ['वापस', 'swell', 1.2], ['नहीं आया', 'impact_big']],
   draw(t, d, s) { sky('#5a4530', '#1d140e'); resetOffice('end'); X.deskBoots.visible = true;
     const tv = s.w('नहीं आया', 5), k = io(t / d);
     camPath([[-1.5, 1.6, .9], [-.6, 1.65, 1.0], [.3, 1.8, .8]], [[-.8, 1.3, -.55], [-.3, 1.25, -.5], [0, 1.2, -.45]], k, lerp(30, 26, k));
@@ -272,7 +272,7 @@ const S7 = [
     bigWord('मौक़ा फिर नहीं आया', 540, 560, 92, P(t, tv, .4), K7.cream);
   }},
 /* 20 END QUESTION: a kid today picks up the old telegram */
-{ at: 'आपको क्या', tin: 'match', tr: .5, noHud: true, sfx: [[.2, 'paper'], ['कब', 'impact'], ['कब', 'swell', 1]],
+{ at: 'आपको क्या', tin: 'cut', noHud: true, sfx: [[.2, 'paper'], ['कब', 'impact'], ['कब', 'swell', 1]],
   draw(t, d, s) { sky('#5a4530', '#1d140e'); resetOffice('end'); X.deskBoots.visible = true;
     const kd = WD.kid; kd.root.visible = true; const kw = eo(P(t, 0, 1.6)); kd.root.position.set(lerp(2.8, .9, kw), 0, .35); kd.root.rotation.y = lerp(-1.4, -.2, kw);
     const tp = 1.8, lift = eo(P(t, tp, 1)); kd.pose({walk: kw < 1 ? t * 7 : null, face: lift > .5 ? 'thinking' : 'neutral', armR: [lerp(0, -1.4, lift), -.2], armL: [lerp(0, -1.4, lift), .2], nod: .1});
