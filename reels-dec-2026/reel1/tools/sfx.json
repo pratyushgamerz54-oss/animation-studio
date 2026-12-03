@@ -1,0 +1,367 @@
+[
+ {
+  "t": 0,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 0.2,
+  "type": "clock",
+  "dur": 4
+ },
+ {
+  "t": 1.6,
+  "type": "braam",
+  "dur": 0
+ },
+ {
+  "t": 3.23,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 3.23,
+  "type": "riser",
+  "dur": 1.2
+ },
+ {
+  "t": 4.25,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 4.65,
+  "type": "swell",
+  "dur": 1.2
+ },
+ {
+  "t": 5.45,
+  "type": "rise",
+  "dur": 1.6
+ },
+ {
+  "t": 7.15,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 7.55,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 8.65,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 9.05,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 9.25,
+  "type": "typewriter",
+  "dur": 1.6
+ },
+ {
+  "t": 13.31,
+  "type": "pulse",
+  "dur": 1.2
+ },
+ {
+  "t": 14.75,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 15.17,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 15.57,
+  "type": "pin",
+  "dur": 0
+ },
+ {
+  "t": 15.87,
+  "type": "string",
+  "dur": 0
+ },
+ {
+  "t": 16.17,
+  "type": "pin",
+  "dur": 0
+ },
+ {
+  "t": 16.47,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 17.25,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 17.65,
+  "type": "holo",
+  "dur": 0
+ },
+ {
+  "t": 17.95,
+  "type": "rise",
+  "dur": 2
+ },
+ {
+  "t": 21.61,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 21.61,
+  "type": "coins",
+  "dur": 1.2
+ },
+ {
+  "t": 22.85,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 23.25,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 23.45,
+  "type": "sonar",
+  "dur": 0
+ },
+ {
+  "t": 26.11,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 26.11,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 27.33,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 27.73,
+  "type": "servo",
+  "dur": 0.8
+ },
+ {
+  "t": 28.13,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 28.85,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 30.03,
+  "type": "servo",
+  "dur": 0.6
+ },
+ {
+  "t": 30.83,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 30.97,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 31.37,
+  "type": "clock",
+  "dur": 3
+ },
+ {
+  "t": 32.45,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 34.15,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 34.21,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 34.45,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 34.65,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 35.05,
+  "type": "sonar",
+  "dur": 0
+ },
+ {
+  "t": 35.55,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 36.35,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 37.09,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 37.49,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 39.83,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 40.77,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 41.49,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 41.63,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 41.89,
+  "type": "rise",
+  "dur": 1.6
+ },
+ {
+  "t": 45.37,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 45.37,
+  "type": "coins",
+  "dur": 1
+ },
+ {
+  "t": 47.21,
+  "type": "pulse",
+  "dur": 1.2
+ },
+ {
+  "t": 47.87,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 48.27,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 48.57,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 49.37,
+  "type": "string",
+  "dur": 0
+ },
+ {
+  "t": 50.17,
+  "type": "string",
+  "dur": 0
+ },
+ {
+  "t": 50.97,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 52.87,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 53.27,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 53.67,
+  "type": "typewriter",
+  "dur": 1
+ },
+ {
+  "t": 55.33,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 55.33,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 56.03,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 56.33,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 56.73,
+  "type": "swell",
+  "dur": 1.5
+ },
+ {
+  "t": 58.83,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 59.73,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 61.25,
+  "type": "impact_small",
+  "dur": 0
+ }
+]

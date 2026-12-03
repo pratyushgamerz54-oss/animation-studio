@@ -1,0 +1,397 @@
+[
+ {
+  "t": 0,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 0.1,
+  "type": "riser",
+  "dur": 1.4
+ },
+ {
+  "t": 0.2,
+  "type": "clock",
+  "dur": 2
+ },
+ {
+  "t": 1.33,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 1.5,
+  "type": "bassdrop",
+  "dur": 0
+ },
+ {
+  "t": 1.73,
+  "type": "coins",
+  "dur": 1.6
+ },
+ {
+  "t": 4.11,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 4.15,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 4.15,
+  "type": "cash",
+  "dur": 0
+ },
+ {
+  "t": 4.51,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 4.71,
+  "type": "coins",
+  "dur": 1.2
+ },
+ {
+  "t": 5.61,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 7.21,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 7.61,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 8.11,
+  "type": "servo",
+  "dur": 1.4
+ },
+ {
+  "t": 8.11,
+  "type": "digital",
+  "dur": 0
+ },
+ {
+  "t": 8.81,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 9.21,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 9.51,
+  "type": "typing",
+  "dur": 1.2
+ },
+ {
+  "t": 9.91,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 10.11,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 11.93,
+  "type": "braam",
+  "dur": 0
+ },
+ {
+  "t": 13.53,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 13.63,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 13.93,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 16.49,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 17.95,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 17.95,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 18.55,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 18.95,
+  "type": "digital",
+  "dur": 0
+ },
+ {
+  "t": 19.15,
+  "type": "ticks",
+  "dur": 2
+ },
+ {
+  "t": 22.87,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 22.87,
+  "type": "cash",
+  "dur": 0
+ },
+ {
+  "t": 22.99,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 23.39,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 25.83,
+  "type": "tick",
+  "dur": 0
+ },
+ {
+  "t": 26.69,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 28.69,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 28.77,
+  "type": "coins",
+  "dur": 0.8
+ },
+ {
+  "t": 29.09,
+  "type": "riser",
+  "dur": 1.2
+ },
+ {
+  "t": 32.23,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 32.23,
+  "type": "bassdrop",
+  "dur": 0
+ },
+ {
+  "t": 32.93,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 33.23,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 33.53,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 34.43,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 35.23,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 35.43,
+  "type": "heartbeat",
+  "dur": 0
+ },
+ {
+  "t": 36.53,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 36.93,
+  "type": "ticks",
+  "dur": 1.6
+ },
+ {
+  "t": 37.93,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 38.33,
+  "type": "sonar",
+  "dur": 0
+ },
+ {
+  "t": 38.43,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 38.83,
+  "type": "servo",
+  "dur": 1
+ },
+ {
+  "t": 40.27,
+  "type": "holo",
+  "dur": 0
+ },
+ {
+  "t": 40.27,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 40.75,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 41.15,
+  "type": "paper",
+  "dur": 0
+ },
+ {
+  "t": 42.41,
+  "type": "pin",
+  "dur": 0
+ },
+ {
+  "t": 42.65,
+  "type": "string",
+  "dur": 0
+ },
+ {
+  "t": 43.31,
+  "type": "pin",
+  "dur": 0
+ },
+ {
+  "t": 43.33,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 43.73,
+  "type": "digital",
+  "dur": 0
+ },
+ {
+  "t": 43.83,
+  "type": "ticks",
+  "dur": 2.4
+ },
+ {
+  "t": 45.65,
+  "type": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 45.83,
+  "type": "beep",
+  "dur": 0
+ },
+ {
+  "t": 46.05,
+  "type": "sonar",
+  "dur": 0
+ },
+ {
+  "t": 46.35,
+  "type": "blips",
+  "dur": 0
+ },
+ {
+  "t": 47.15,
+  "type": "blips",
+  "dur": 0
+ },
+ {
+  "t": 47.95,
+  "type": "alarm",
+  "dur": 1
+ },
+ {
+  "t": 48.55,
+  "type": "impact",
+  "dur": 0
+ },
+ {
+  "t": 49.39,
+  "type": "glitch",
+  "dur": 0
+ },
+ {
+  "t": 49.79,
+  "type": "holo",
+  "dur": 0
+ },
+ {
+  "t": 50.19,
+  "type": "digital",
+  "dur": 0
+ },
+ {
+  "t": 51.09,
+  "type": "stamp",
+  "dur": 0
+ },
+ {
+  "t": 52.19,
+  "type": "impact_small",
+  "dur": 0
+ },
+ {
+  "t": 52.49,
+  "type": "impact_big",
+  "dur": 0
+ },
+ {
+  "t": 52.79,
+  "type": "swell",
+  "dur": 1.5
+ },
+ {
+  "t": 55.65,
+  "type": "impact_small",
+  "dur": 0
+ }
+]

@@ -1,15 +1,14 @@
 # HANDOFF: animation-studio (read this first in the next session)
 
-Last updated: 3 Dec 2026. Branch: `claude/new-session-1h831s` (everything is committed and pushed).
+Last updated: 3 Dec 2026. Branch: `ccr-a27d882d-7hhjmx` (everything is committed and pushed).
 YouTube channel: **THE REAL ARCHIVE** (@therealarchive_07): documentaries/explainers on geopolitics, science, space, mysteries.
 The user writes in Hinglish (Hindi in Latin script). Reply the same way, short and clear.
 
 ---
 
 ## 1. What to do as soon as the next session starts
-1. Check that the 6 skill repos (section 4) are available. If not, tell the user how to add them (section 4).
-2. The user will send reel audio. **Make the 6 reels** (section 3) with the pipeline in section 2.
-3. All 6 voices are in `reels-dec-2026/voices/` (reel4 arrived at the end of the session). Nothing is missing, so start making the reels.
+1. The 6 Dec-2026 reels are **DONE**: `reels-dec-2026/reelN/reelN.mp4` (9:16, length = voice, audio untouched). Ask the user for feedback / changes.
+2. Reels use the new shared engine in `reels-dec-2026/engine/` (see section 3b), not the old per-page pipeline.
 
 ## 2. Proven pipeline (used for the last 3 videos)
 Every video is a folder with:
@@ -47,6 +46,12 @@ Plan: one folder per reel under `reels-dec-2026/reelN/`, built from the `india-m
 Use licensed real photos where useful (Wikimedia Commons with GODL-India, CC-BY, CC-BY-SA or PD), and add credits on screen and in `CREDITS.md`.
 - Wikimedia rate-limits fast (429). Use the API sparingly, add delays, and download **thumbnails** (`/thumb/.../1280px-Name`), not originals.
 - No game art or logos for GTA (copyright). No real party flags or channel logos.
+
+## 3b. New engine (reels-dec-2026/engine/) — use this for future reels
+- `core.js`: shared canvas+three.js engine. `REEL(cfg)` + `startPlayer(init)`; scenes anchor to spoken words (`at: 'phrase'`, `s.w('phrase')`), SFX cues can be phrases. Config: `noCap` (voice line idx without captions), `mid`, `climax` (scene idx), `images`.
+- Steps per reel: Whisper (faster-whisper large-v3, audio decoded with ffmpeg) → `python3 engine/align.py N words.json` (writes `data/vo.js`) → write `reelN/scenes.js` + `index.html` from `engine/page.html` → `node engine/render.js reelN --stills a,b,c` to check → `node engine/render.js reelN` → `python3 engine/gen_audio.py reelN PRESET` (parliament/neon/tension/election/future/space) → ffmpeg mux (crf 24).
+- Map data builder: `engine/build/geo.js` (world-atlas, us-atlas, @svg-maps/india CC BY 4.0).
+- Intermediates (`video_only.mp4`, wavs, stills) are git-ignored; re-render to get them.
 
 ## 4. Skill repos the user asked for (ONLY these; do not add or use any other repo)
 Cloned read-only in this session to `/home/user/pratyushgamerz54-oss/<repo>`:
