@@ -24,7 +24,7 @@ When a step is big, hand it to a subagent (Agent tool, run in background, give i
 | **production** (one per block of scenes if needed) | `world.js` / `toon.js` API, line timings, the shot list | `scenes.js` part + stills it checked |
 | **sfx / music** | `tools/sfx.json`, `timing.json`, `gen_audio.py` | new SFX / preset, `final_mix.wav` |
 | **qa** | the finished mp4 and `engine/qa.py` | the fix list (see step 6) |
-Small jobs stay in the main session (an agent starts cold, so it is not worth it for a 5-minute task).
+**Always use the agents (user, 3 Dec 2026: "agali baar se agent hi use karna taki itna time na lage")**: every reel runs research, script, production (split the shots across 2 agents when there are many), SFX and QA as subagents in the background, in parallel where they don't depend on each other (e.g. SFX preset while production renders). Only tiny fixes stay in the main session.
 Never two agents editing the same file at once.
 
 ## The flow (only one stop: the script)
