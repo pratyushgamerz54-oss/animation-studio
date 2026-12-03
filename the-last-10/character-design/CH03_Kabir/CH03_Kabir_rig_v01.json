@@ -1,0 +1,219 @@
+{
+ "id": "CH03",
+ "name": "Kabir",
+ "age": 28,
+ "role": "Engineer",
+ "units": "1 head = 100 units, feet at y=0, up is negative",
+ "parts": [
+  {
+   "name": "hair_back",
+   "file": "parts/hair_back.svg",
+   "pivot": [
+    0,
+    -650
+   ],
+   "bbox": [
+    -57.9,
+    -67,
+    107.7,
+    69.8
+   ]
+  },
+  {
+   "name": "head",
+   "file": "parts/head.svg",
+   "pivot": [
+    0,
+    -602
+   ],
+   "bbox": [
+    -51.4,
+    -708,
+    93.8,
+    107
+   ]
+  },
+  {
+   "name": "hair_front",
+   "file": "parts/hair_front.svg",
+   "pivot": [
+    0,
+    -670
+   ],
+   "bbox": [
+    -54.8,
+    -717,
+    103.5,
+    69.5
+   ]
+  },
+  {
+   "name": "eye_L",
+   "file": "parts/eye_L.svg",
+   "pivot": [
+    -16,
+    -648
+   ],
+   "bbox": [
+    -25.5,
+    -656.4,
+    19,
+    16.9
+   ]
+  },
+  {
+   "name": "eye_R",
+   "file": "parts/eye_R.svg",
+   "pivot": [
+    16,
+    -648
+   ],
+   "bbox": [
+    6.5,
+    -656.4,
+    19,
+    16.9
+   ]
+  },
+  {
+   "name": "brow_L",
+   "file": "parts/brow_L.svg",
+   "pivot": [
+    -16,
+    -661
+   ],
+   "bbox": [
+    -26,
+    -662.5,
+    20,
+    1.5
+   ]
+  },
+  {
+   "name": "mouth (chart)",
+   "file": "parts/mouth_chart.svg",
+   "pivot": [
+    0,
+    -620
+   ],
+   "bbox": [
+    -9,
+    -620,
+    18,
+    1
+   ]
+  },
+  {
+   "name": "torso",
+   "file": "parts/torso.svg",
+   "pivot": [
+    0,
+    -380
+   ],
+   "bbox": [
+    -85.3,
+    -591.1,
+    160.6,
+    241.1
+   ]
+  },
+  {
+   "name": "pelvis",
+   "file": "parts/pelvis.svg",
+   "pivot": [
+    0,
+    -380
+   ],
+   "bbox": [
+    -73,
+    -426,
+    138.9,
+    92
+   ]
+  },
+  {
+   "name": "upper_arm",
+   "file": "parts/upper_arm.svg",
+   "pivot": [
+    65,
+    -558
+   ],
+   "bbox": [
+    40.4,
+    -579.5,
+    54.9,
+    147.8
+   ]
+  },
+  {
+   "name": "forearm",
+   "file": "parts/forearm.svg",
+   "pivot": [
+    79,
+    -448
+   ],
+   "bbox": [
+    57.8,
+    -467.2,
+    40.6,
+    142.6
+   ]
+  },
+  {
+   "name": "hand",
+   "file": "parts/hand.svg",
+   "pivot": [
+    83,
+    -344
+   ],
+   "bbox": [
+    64.7,
+    -349.8,
+    30.8,
+    51.8
+   ]
+  },
+  {
+   "name": "thigh",
+   "file": "parts/thigh.svg",
+   "pivot": [
+    26.4,
+    -372
+   ],
+   "bbox": [
+    -8.6,
+    -404,
+    64,
+    235.5
+   ]
+  },
+  {
+   "name": "shin",
+   "file": "parts/shin.svg",
+   "pivot": [
+    26.4,
+    -190
+   ],
+   "bbox": [
+    -0.1,
+    -214.5,
+    48,
+    196.5
+   ]
+  },
+  {
+   "name": "foot",
+   "file": "parts/foot.svg",
+   "pivot": [
+    26.4,
+    -36
+   ],
+   "bbox": [
+    -0.7,
+    -46.2,
+    47.1,
+    46.2
+   ]
+  }
+ ]
+}
