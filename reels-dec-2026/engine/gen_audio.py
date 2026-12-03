@@ -1,5 +1,5 @@
 """Builds reelN/music_sfx.wav (score + sound effects) and reelN/final_mix.wav (voice over a ducked bed).
-Usage: python3 engine/gen_audio.py reel1 PRESET     presets: parliament, neon, tension, election, future, space
+Usage: python3 engine/gen_audio.py reel1 PRESET     presets: parliament, neon, tension, election, future, space, story
 The voice is the user's ElevenLabs file, used as it is (no speed change, no cleanup), placed LEAD s after the start."""
 import json, os, sys, subprocess, wave, numpy as np
 SR = 44100; LEAD = 0.25
@@ -180,6 +180,15 @@ elif PRESET == 'space':             # atmospheric pad -> orchestral crescendo at
     brass = pad_chords([[50, 57, 62], [46, 53, 58], [53, 60, 65], [48, 55, 60]], 5, .06, .0, .003, wave_=lambda x: 2 * ((x / (2 * np.pi)) % 1) - 1)
     brass = lp(brass, 1800); cres = np.clip((t - CL[0]) / max(1, CL[1] - CL[0]), 0, 1) ** 1.6 * (t < CL[1] + 3)
     music = pad * .8 + drone(26) * .5 + brass * cres * 1.6 + hits(grid(76, CL[0], CL[1]), timpani, .5) + band(N, 30, 120) * .05
+elif PRESET == 'story':             # warm storybook: soft pad, plucked arpeggio, light pulse; swells at the climax, sparse at the end
+    CL = TM.get('climax', [END_START - 14, END_START])
+    CH = [[43, 50, 55, 59], [40, 47, 52, 55], [36, 43, 48, 52], [38, 45, 50, 54]]
+    music = pad_chords(CH, 4, .12, .02) * .8 + drone(31) * .3
+    arp = np.zeros(N)
+    for j, b in enumerate(grid(92, HOOK_END, END_START, sub=2)):
+        notes = CH[int(b / 4) % 4]; s_ = pluck(hz(notes[(j * 2 + j // 4) % 4] + 12), .5, 6) * .22; i = int(b * SR); arp[i:i + len(s_)] += s_[:max(0, N - i)]
+    cres = np.clip((t - CL[0]) / max(1, CL[1] - CL[0]), 0, 1) * (t < CL[1] + 2)
+    music = music + lp(arp, 4000) * (1 - .6 * (t > CL[1] + 2)) + hits(grid(92, HOOK_END, CL[1]), kk, .55) + hits(grid(46, CL[0], CL[1]), timpani, .5) * 1 + pad_chords(CH, 4, .06) * cres * .8
 else:
     raise SystemExit('unknown preset')
 sec = np.ones(N); sec[(t >= MID0) & (t < MID1)] = .15
@@ -207,6 +216,7 @@ def write(path, st):
 musL, musR = music, np.roll(music, 220)
 write(os.path.join(ROOT, 'music_sfx.wav'), np.stack([musL + L, musR + R], 1))
 vo_src = os.path.join(ROOT, 'voice.mp3')
+if not os.path.exists(vo_src): vo_src = os.path.join(ROOT, 'voice.wav')   # the user's parts joined as they are
 raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', vo_src, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, '<i2').astype(np.float64) / 32768
 v = np.concatenate([np.zeros(int(LEAD * SR)), v]); v = np.pad(v, (0, max(0, N - len(v))))[:N]; v = v / (np.abs(v).max() + 1e-9) * .9

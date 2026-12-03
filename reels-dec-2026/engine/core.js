@@ -325,7 +325,7 @@ function REEL(cfg) {
   for (const [ln, idx] of Object.entries(byLine)) { if (noCap.has(+ln)) continue;
     let chunk = []; const flush = () => { if (chunk.length) CAP.push(chunk); chunk = []; };
     idx.forEach((i, j) => { chunk.push(i); const w = VO.words[i][0], len = chunk.map(c => VO.words[c][0]).join(' ').length;
-      if (/[,…?।.!:]$/.test(w) || len > 16 || chunk.length >= 4) flush(); });
+      if (/[,…?।.!:]$/.test(w) || len > (cfg.capLen || 16) || chunk.length >= (cfg.capMax || 4)) flush(); });
     flush(); }
   CAP = CAP.map((ch, j) => { const s0 = wStart(ch[0]) - .06, nx = CAP[j + 1]; let e = wEnd(ch[ch.length - 1]) + .25;
     if (nx) e = Math.min(e + .4, wStart(nx[0]) - .06); return {s: s0, e, w: ch}; });
@@ -335,7 +335,7 @@ const HL = /[0-9०-९%$₹]|करोड़|लाख|हज़ार|अर�
 function captions(g) {
   const c = CAP.find(c => g >= c.s && g < c.e); if (!c) return;
   const y = CFG.capY || 1480, words = c.w.map(i => VO.words[i][0].replace(/[…]/g, ''));
-  const size = 78, sp = 22; let widths = words.map(w => tw(w, size, 800, F.bold)), total = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const size = CFG.capSize || 78, sp = 22; let widths = words.map(w => tw(w, size, 800, F.bold)), total = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
   const sc = Math.min(1, 960 / total); const k = P(g, c.s, .16);
   ctx.save(); ctx.translate(540, y); ctx.scale(sc * lerp(.85, 1, eo(k)), sc * lerp(.85, 1, eo(k))); ctx.globalAlpha = clamp(k * 3);
   let x = -total / 2;
