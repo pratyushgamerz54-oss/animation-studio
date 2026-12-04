@@ -26,7 +26,7 @@ const plane = (g, w, d, col, x, y, z, o = {}) => { const m = new THREE.Mesh(new 
   m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; g.add(m); return m; };
 
 /* ---------- Calcutta street, 1950 (shot 0 opening) ---------- */
-SETS.street = {at: [0, 0, 0], env: {sun: [-9, 13, 10], int: 3.4, fog: 0xead9bd, near: 30, far: 150, area: 22}, build(g) {
+SETS.street = {at: [0, 0, 0], assets: ['market_stall_1', 'market_stall_2', 'market_stall_3', 'sacks_1', 'sack_1', 'barrel_1', 'barrel_2', 'clay_pots_1', 'clay_pot_1', 'post_box_1', 'power_pole_1', 'hand_cart_1', 'flower_pot_1', 'planter_1', 'tree_autumn_5', 'tree_round_4', 'grass_flowers_1', 'newspaper_1'], env: {sun: [-9, 13, 10], int: 3.4, fog: 0xead9bd, near: 30, far: 150, area: 22}, build(g) {
   const X = CINE.TEX, tm = CINE.texMat;
   const gnd = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), tm(X.cobble(), 200, 200, 3)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; g.add(gnd);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 7.5), tm(X.asphalt('#77716a'), 120, 7.5, 6)); road.rotation.x = -Math.PI / 2; road.position.y = .01; road.receiveShadow = true; g.add(road);
@@ -36,7 +36,13 @@ SETS.street = {at: [0, 0, 0], env: {sun: [-9, 13, 10], int: 3.4, fog: 0xead9bd, 
   ['town_house_2', 'town_house_1', 'town_shop_1', 'town_house_2', 'town_house_1', 'town_house_2', 'town_shop_1', 'town_house_1'].forEach((n, i) => put(g, n, {h: 12 + hash(i * 4) * 4, at: [-24 + i * 6.9 + 3, 0, -14.5], ry: (hash(i) - .5) * .3}));   // second row behind (skyline)
   g.add(CINE.hills());
   for (let i = 0; i < 9; i++) { const c = CINE.cloud({seed: i, s: 2.2 + hash(i) * 2.5, n: 7 + (i % 4)}); c.position.set(-140 + i * 36, 45 + hash(i * 3) * 25, -150 - hash(i * 5) * 60); c.rotation.y = hash(i) * .6; g.add(c); }
-  // street clutter
+  // street clutter (Segment Zero density): market stalls, sacks, pots, carts, poles with wires
+  [[-19.5, 'market_stall_1'], [-6.5, 'market_stall_3'], [12.5, 'market_stall_2']].forEach(([x, n], i) => put(g, n, {h: 2.7, at: [x, .18, -4.35], ry: Math.PI}));
+  for (let i = 0; i < 8; i++) { const x = -23 + i * 6.3 + hash(i) * 1.4; put(g, ['sacks_1', 'barrel_1', 'clay_pots_1', 'barrel_2', 'sack_1', 'clay_pot_1', 'planter_1', 'flower_pot_1'][i], {h: [.7, .8, .45, .75, .6, .45, .5, .8][i], at: [x, .18, -3.75], ry: hash(i * 3) * 6}); }
+  for (let i = 0; i < 5; i++) put(g, 'post_box_1', {h: 1.1, at: [-14 + i * 15, .18, -3.8]}).visible = i % 2 === 0;
+  for (let i = 0; i < 8; i++) put(g, 'power_pole_1', {h: 7, at: [-28 + i * 8, .18, 3.9], ry: Math.PI / 2});
+  put(g, 'hand_cart_1', {h: .9, at: [2.5, .02, -2.8], ry: .4});
+  for (let i = 0; i < 14; i++) put(g, 'grass_flowers_1', {h: .3, at: [-26 + i * 3.9, .18, -5.25 + hash(i) * .2]});
   for (let i = 0; i < 6; i++) put(g, 'crates_1', {h: .8, at: [-21 + i * 8.3, .18, -5.0], ry: hash(i) * 3});
   for (let i = 0; i < 4; i++) put(g, 'bench_1', {h: .8, at: [-12 + i * 9.5, .18, -4.9]});
   for (let i = 0; i < 10; i++) put(g, i % 2 ? 'bush_1' : 'bush_2', {h: .7, at: [-25 + i * 5.1, .18, -5.15]});
@@ -56,7 +62,7 @@ SETS.street = {at: [0, 0, 0], env: {sun: [-9, 13, 10], int: 3.4, fog: 0xead9bd, 
 }};
 
 /* ---------- Government office, 1950 ---------- */
-SETS.office = {at: [0, 0, 0], env: {sun: [-6, 7, 9], int: 4.2, col: 0xffe2b0, hemi: .75, fog: 0x2b2118, near: 20, far: 60, area: 7}, build(g) {
+SETS.office = {at: [0, 0, 0], assets: ['bookcase_full_1', 'rug_1', 'coat_stand_1', 'radio_old_1', 'plant_pot_1', 'safe_1', 'calendar_1', 'folder_1', 'rubber_stamp_1', 'inkwell_1', 'book_stack_1', 'picture_frame_1', 'envelope_1'], env: {sun: [-6, 7, 9], int: 4.2, col: 0xffe2b0, hemi: .75, fog: 0x2b2118, near: 20, far: 60, area: 7}, build(g) {
   const O = new THREE.Group(); O.position.set(300, 0, 0); g.add(O); SETS.office.at = [300, 0, 0];
   const X = CINE.TEX, tm = CINE.texMat, pl = X.plaster('#e6d6b2', '#cdb68c');
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(9, 8), tm(X.planks('#80532f', '#94643b'), 9, 8, 1.6)); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; O.add(fl);
@@ -71,7 +77,13 @@ SETS.office = {at: [0, 0, 0], env: {sun: [-6, 7, 9], int: 4.2, col: 0xffe2b0, he
   put(O, 'typewriter_1', {h: .22, at: [.45, .78, -.55], ry: .25}); put(O, 'telephone_1', {h: .22, at: [-.55, .78, -.75]});
   put(O, 'paper_stack_1', {h: .1, at: [-.25, .78, -.4], ry: .2}); put(O, 'desk_lamp_2', {h: .5, at: [-.7, .78, -.95], ry: .6});
   put(O, 'filing_cabinet_1', {h: 1.35, at: [-3.6, 0, -3.1]}); put(O, 'filing_cabinet_1', {h: 1.35, at: [-3.05, 0, -3.1]});
-  put(O, 'bookshelf_1', {h: 2.1, at: [3.2, 0, -3.15]});
+  put(O, 'bookcase_full_1', {h: 2.4, at: [3.0, 0, -3.25]});
+  put(O, 'rug_1', {w: 3.2, at: [0, .005, -.9]}); put(O, 'coat_stand_1', {h: 1.85, at: [-3.9, 0, -.8]}); put(O, 'plant_pot_1', {h: .9, at: [-1.0, 0, -3.1]});
+  put(O, 'safe_1', {h: .8, at: [1.0, 0, -3.05]}); put(O, 'radio_old_1', {h: .32, at: [1.0, .8, -3.05]});
+  WD.P.calendar = put(O, 'calendar_1', {h: .55, at: [-2.6, 2.0, -3.47]});
+  put(O, 'picture_frame_1', {h: .6, at: [2.6, 2.6, -3.47]});
+  for (let i = 0; i < 3; i++) put(O, 'folder_1', {w: .32, at: [-.35 + i * .03, .785 + i * .012, -.85], ry: .3 + i * .2});
+  put(O, 'rubber_stamp_1', {h: .1, at: [.15, .78, -.95]}); put(O, 'inkwell_1', {h: .1, at: [-.1, .78, -1.0]}); put(O, 'book_stack_1', {h: .2, at: [-3.3, 1.35, -3.1]});
   WD.P.clock = put(O, 'wall_clock_1', {h: .5, at: [0, 2.75, -3.48]});
   WD.P.fan = put(O, 'ceiling_fan_1', {h: .45, at: [0, 3.55, -.4]});
   box(O, 9, .2, 8, '#e6dcc4', 0, 4.2, 0, {cast: false});
