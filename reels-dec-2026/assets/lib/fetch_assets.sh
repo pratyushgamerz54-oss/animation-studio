@@ -57,7 +57,6 @@ bleachers_1.glb|6e0e88fa79c84ae082ef06908ca77650|*
 bleachers_2.glb|4648dead5e1f4c97bcef826e40e6cfbe|Bleachers
 stadium_seats_1.glb|6bbe4c85d2a4489dbe5918831be5d886|*
 goal_1.glb|39ba53e66e9244b88b4e58dcc81fdf9f|*
-goal_2.glb|4648dead5e1f4c97bcef826e40e6cfbe|Soccer Goal
 ball_1.glb|259ba8af81484d19861fd5d70e9f5fcc|*
 ball_vintage_1.glb|ac8438707f384414a8ef7de58ca17b9c|*
 corner_flag_1.glb|8d52d2408ef84046bc0a0f6102ec41be|*
@@ -69,7 +68,7 @@ table_1.glb|dad90085c5d34358a2c4badb8401c5d5|Cube_0
 chair_1.glb|3f95ffdc194047ada2d9391828a5d234|*
 chair_2.glb|dad90085c5d34358a2c4badb8401c5d5|Cube.011_15
 filing_cabinet_1.glb|d217a4bbdfa2426eb32ebf3b1007a8c3|box
-filing_cabinet_2.glb|9ff054865d6242929bcc7ceee11fc01c|*
+desk_3.glb|9ff054865d6242929bcc7ceee11fc01c|*
 telephone_1.glb|752853264a444b1fb79638ea124a0129|*
 typewriter_1.glb|7f53c16ce9e94644af896b93e8a73418|*
 typewriter_2.glb|ba7e3adb6f814dfebb294863b3dad5a0|*
