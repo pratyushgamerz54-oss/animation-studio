@@ -359,9 +359,11 @@ function composite(type, k) {
   ctx = out; const e = io(k);
   if (type === 'flash') { out.drawImage(k < .5 ? A : B, 0, 0); out.fillStyle = `rgba(255,248,230,${1 - Math.abs(k - .5) * 2})`; out.fillRect(0, 0, W, H); }
   else if (type === 'cut') { out.drawImage(k < .5 ? A : B, 0, 0); }
-  else if (type === 'whip' || type === 'whipup') { const vert = type === 'whipup', off = e * (vert ? H : W), blur = Math.sin(k * Math.PI);
-    for (let j = 0; j < 5; j++) { out.globalAlpha = j ? .22 * blur : 1; const d = j * 40 * blur;
-      if (vert) { out.drawImage(A, 0, off + d); out.drawImage(B, 0, -H + off + d); } else { out.drawImage(A, -off - d, 0); out.drawImage(B, W - off - d, 0); } } out.globalAlpha = 1; }
+  else if (type === 'whip' || type === 'whipup') {   // fast pan: each shot drawn once, opaque, smeared along the move (never two see-through copies = no ghosting)
+    const vert = type === 'whipup', off = e * (vert ? H : W), blur = Math.sin(k * Math.PI), tmp = composite._w || (composite._w = mk(W, H)), tg = tmp.getContext('2d');
+    const sw = vert ? W : Math.max(8, Math.round(W * (1 - .95 * blur))), sh = vert ? Math.max(8, Math.round(H * (1 - .95 * blur))) : H;
+    const sm = (img, x, y) => { tg.clearRect(0, 0, W, H); tg.drawImage(img, 0, 0, sw, sh); out.drawImage(tmp, 0, 0, sw, sh, x, y, W, H); };
+    if (vert) { sm(A, 0, off); sm(B, 0, -H + off); } else { sm(A, -off, 0); sm(B, W - off, 0); } }
   else if (type === 'tear') { out.drawImage(A, 0, 0); const y0 = lerp(H + 60, -60, e); out.save(); out.beginPath(); out.moveTo(0, H);
     for (let x = 0; x <= W; x += 30) out.lineTo(x, y0 + (hash(x) - .5) * 70 + Math.sin(x * .01) * 30); out.lineTo(W, H); out.closePath();
     out.save(); out.clip(); out.drawImage(B, 0, 0); out.restore(); out.strokeStyle = '#efe6d2'; out.lineWidth = 14; out.stroke(); out.restore(); }

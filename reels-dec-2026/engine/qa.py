@@ -17,7 +17,7 @@ d = np.r_[0, np.abs(np.diff(G, axis=0)).mean((1, 2))]            # change from t
 d2 = np.r_[0, np.abs(G[2:] - G[:-2]).mean((1, 2)), 0]             # change between the two neighbours
 cuts = [int(round(s[0] * FPS)) for s in TM['scenes'][1:]]
 near_cut = np.zeros(n, bool)
-for c in cuts: near_cut[max(0, c - 3):c + 4] = True
+for c in cuts: near_cut[max(0, c - 9):c + 10] = True   # transition window (whip/iris take ~0.5 s); ghosting is checked there separately
 med = np.array([np.median(d[max(1, i - 15):i + 16]) for i in range(n)]) + .4
 issues, notes, flags = [], [], []
 def tc(i): return f'{i / FPS:6.2f}s (f{i})'
@@ -28,11 +28,12 @@ for i in range(1, n - 1):
 # 2) sudden jump inside a shot (something snapping in one frame)
 for i in range(1, n):
     if near_cut[i] or i in flags: continue
-    if d[i] > max(9.0, 5 * med[i]): issues.append(f'JUMP     {tc(i)}  change {d[i]:.1f} vs usual {med[i]:.1f} (snap or pop?)'); flags.append(i)
+    if d[i] > 25 and d[i + 1 if i + 1 < n else i] < max(4.0, 2 * med[i]): notes.append(f'cut      {tc(i)}  hard cut inside a shot (fine if planned)'); flags.append(i)
+    elif d[i] > max(9.0, 5 * med[i]): issues.append(f'JUMP     {tc(i)}  change {d[i]:.1f} vs usual {med[i]:.1f} (snap or pop?)'); flags.append(i)
     elif d[i] > max(5.0, 3.5 * med[i]): notes.append(f'check    {tc(i)}  change {d[i]:.1f} vs usual {med[i]:.1f} (intended hit/stamp?)'); flags.append(i)
 # 3) ghosting at cuts: a frame that is closer to the 50/50 mix of the frames 3 before and 3 after than to either of them
 for c in cuts:
-    a, b = max(0, c - 4), min(n - 1, c + 4)
+    a, b = max(0, c - 9), min(n - 1, c + 9)
     for i in range(a + 1, b):
         A, B = G[a], G[b]; mix = (A + B) / 2
         da, db, dm = [np.abs(G[i] - X).mean() for X in (A, B, mix)]

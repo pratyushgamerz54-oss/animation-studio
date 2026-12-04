@@ -90,7 +90,7 @@ const S7 = [
     chapter('ग्रुप 10 · क्वालिफ़ाइंग', P(t, .1, .5)); symb();
   }},
 /* 3 "साल था 1950": calendar close-up */
-{ at: 'साल था', tin: 'zoomin', noHud: true, sfx: [[0, 'paper'], [.4, 'paper'], ['1950', 'impact'], [1.6, 'clock', 2]],
+{ at: 'साल था', tin: 'whip', noHud: true, sfx: [[0, 'paper'], [.4, 'paper'], ['1950', 'impact'], [1.6, 'clock', 2]],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('night');
     const k = io(t / d); look([lerp(-2.0, -2.5, k), lerp(3.0, 3.4, k), lerp(-1.2, -1.9, k)], [-2.4, 3.4, -3.44], lerp(34, 26, k));
     dof(0, 0); const ty = s.w('1950', .8);
@@ -193,7 +193,7 @@ const S7 = [
     card(540, 520, 820, 250, P(t, tq, .4), (x, y, w, h) => { T('“It’s football,', x + w / 2, y + 100, 62, K7.ink, {a: 'center', f: F.hand, w: 700}); T('not bootball.”', x + w / 2, y + 180, 62, K7.red, {a: 'center', f: F.hand, w: 700}); }, -.03);
   }},
 /* 12 back to 1950: so why didn't the team go? */
-{ at: 'तो फिर सवाल', tin: 'lens', noHud: true, sfx: [[0, 'wind', 6], [.3, 'clock', 5.5], ['क्यों', 'impact']],
+{ at: 'तो फिर सवाल', tin: 'whip', noHud: true, sfx: [[0, 'wind', 6], [.3, 'clock', 5.5], ['क्यों', 'impact']],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('day');
     const k = io(t / d), tq = s.w('क्यों', 5); setClock(10 + t * .05);
     WD.official.pose({face: t > tq ? 'worried' : 'thinking', armR: [-1.9, -.5], armL: [-.3, .2], headTilt: Math.sin(t * 1.5) * .1, sweat: t > tq});
@@ -203,7 +203,7 @@ const S7 = [
 /* 13 the cost: about ₹1 lakh */
 { at: 'सबसे बड़ी', tin: 'cut', noHud: true, src: 'The Bridge · Scroll (ख़र्च का अनुमान अलग-अलग बताया गया है)', sfx: [['ख़र्च', 'paper'], ['एक लाख', 'cash'], ['एक लाख', 'impact']],
   draw(t, d, s) { sky('#2a3442', '#120f0d'); resetOffice('day');
-    const tk = s.w('ख़र्च', 3), tl = s.w('एक लाख', 4.5); WD.bill.visible = t > tk - .3; WD.bill.position.set(-.55, 1.197 + (1 - eo(P(t, tk - .3, .5))) * .6, .32);
+    const tk = s.w('ख़र्च', 3), tl = s.w('एक लाख', 4.5); WD.bill.position.set(-.55, 1.197 + (1 - eo(P(t, tk - .5, .7))) * 2.6, .32); WD.bill.visible = t > tk - .5;
     WD.official.pose({face: t > tl ? 'shock' : 'worried', armR: [-.7, -.2], armL: [-.7, .2], nod: -.35, sweat: t > tl});
     const k = io(t / d); camPath([[-.2, 3.2, .8], [-.45, 2.4, .5]], [[-.5, 1.2, -.3], [-.55, 1.2, -.28]], k, lerp(36, 28, k));
     dof(4, 0); chapter('1950', 1); symb();
@@ -233,7 +233,7 @@ const S7 = [
     bigWord('ओलंपिक  >  वर्ल्ड कप', 540, 520, 96, P(t, tz, .4), K7.gold);
   }},
 /* 16 HELSINKI 1952: 10-1 */
-{ at: 'और फिर आया', tin: 'zoomin', noHud: true, src: 'Olympedia: 15 जुलाई 1952, यूगोस्लाविया 10–1 भारत', sfx: [['1952', 'impact'], ['हेलसिंकी', 'crowd', 3], ['10-1', 'ticks', 1.4], ['हरा', 'impact_big']],
+{ at: 'और फिर आया', tin: 'whip', noHud: true, src: 'Olympedia: 15 जुलाई 1952, यूगोस्लाविया 10–1 भारत', sfx: [['1952', 'impact'], ['हेलसिंकी', 'crowd', 3], ['10-1', 'ticks', 1.4], ['हरा', 'impact_big']],
   draw(t, d, s) { sky('#8ec4f0', '#e8f2fa'); resetPitch('helsinki');
     const t10 = s.w('10-1', 4.5), n = Math.min(10, Math.floor(P(t, t10 - .6, 1.4) * 10.99));
     if (WD.board.userData.last !== 'h' + n) { setScore(WD.board, 'HELSINKI 1952 · OLYMPICS', 'YUGOSLAVIA', 'INDIA', n, t > t10 - .6 ? 1 : 0, '#22304a'); WD.board.userData.last = 'h' + n; }
@@ -255,7 +255,7 @@ const S7 = [
     dof(lerp(6, 4, k), 0); chapter('हेलसिंकी के बाद', 1, '#8ec4f0'); symb();
   }},
 /* 18 "लेकिन एक बात आज भी रह गई": the empty office, years later */
-{ at: 'लेकिन एक बात', tin: 'burn', tr: .8, noHud: true, sfx: [[0, 'swell', 1.4], [.4, 'clock', 2.4]],
+{ at: 'लेकिन एक बात', tin: 'cut', noHud: true, sfx: [[0, 'swell', 1.4], [.4, 'clock', 2.4]],
   draw(t, d, s) { sky('#5a4530', '#1d140e'); resetOffice('end'); X.deskBoots.visible = false;
     const k = io(t / d); camPath([[3.4, 3.6, 4.4], [1.6, 2.8, 2.2]], [[0, 1.6, -1.2], [0, 1.3, -.6]], k, 36);
     const pos = WD.dustP.geometry.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, (hash(i + 1) * 5 + NOW * .05 * (.5 + hash(i))) % 5); pos.needsUpdate = true;
