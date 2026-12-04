@@ -35,3 +35,7 @@ bloom, warm grade, 2D-look ink characters. Rules:
 | 19 | जूते तो आ गए… वापस नहीं आया | same | Boots on the desk next to the old telegram; slow push; light fades |
 | 20 | आपको क्या लगता है… कब खेलेगी? | same | A kid in a jersey picks up the telegram, looks at camera |
 | 21 | अपनी राय कमेंट में | street at dusk | Kid walks out to a street pitch where children play football; end question on a chalkboard + "फ़ॉलो करें" |
+
+## Notes for production (director, 4 Dec 2026)
+- Map set (`sets/map.js`, `WD.P.map`): cameras in the set agent report (wide (2.4,2.9,305.4)→(-0.4,1,299); India close (0.62,1.32,300.42)→(0.66,0.98,299.85); Brazil close (-0.86,1.3,300.82)→(-0.96,0.98,300.25)). Neutral politics: never frame India's northern border in a close shot (keep the camera south of Delhi, or a memo card covers the north); no border lines are the subject of any shot.
+- Wide map shot is a bit dark: exposure ~1.35 there.
