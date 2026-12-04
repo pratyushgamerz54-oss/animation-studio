@@ -8,7 +8,8 @@ async function buildWorld() {
   await CINE.load(['town_house_1', 'town_house_2', 'town_shop_1', 'town_cafe_1', 'street_lamp_1', 'street_lamp_2', 'car_old_1', 'tram_1',
     'tree_round_1', 'tree_round_2', 'tree_autumn_1', 'tree_autumn_2', 'tree_autumn_4', 'tree_poplar_1', 'tree_pine_1', 'tree_pine_2', 'bush_1', 'bush_2',
     'desk_1', 'chair_1', 'filing_cabinet_1', 'typewriter_1', 'telephone_1', 'ceiling_fan_1', 'wall_clock_1', 'window_1', 'door_1', 'bookshelf_1', 'paper_stack_1', 'desk_lamp_2',
-    'bleachers_1', 'goal_1', 'ball_vintage_1', 'floodlight_1', 'scoreboard_1', 'corner_flag_1', 'bench_1', 'crates_1', 'cloud_1', 'cloud_2']);
+    'bleachers_1', 'goal_1', 'ball_vintage_1', 'floodlight_1', 'scoreboard_1', 'corner_flag_1', 'bench_1', 'crates_1', 'cloud_1', 'cloud_2',
+    ...new Set(Object.values(SETS).flatMap(x => x.assets || []))]);   // sets in sets/*.js list their own models in .assets
   WD.sky = CINE.skyDome('#2a78e0', '#7fb8f2', '#dfe8ee', false); scene.add(WD.sky);
   Object.assign(WD, CINE.lights(scene, {sun: [10, 14, 8], int: 3.2, hemi: 1.05, fog: 0xeadfc6, near: 35, far: 190, area: 18}));
   for (const k in SETS) { const g = new THREE.Group(); g.visible = false; scene.add(g); WD.L[k] = g; SETS[k].build(g); }
