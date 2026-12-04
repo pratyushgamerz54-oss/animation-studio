@@ -1,9 +1,44 @@
 ---
 name: story-reel
-description: 3D STORY REEL - use when the user says "reel bana", "reel banao", "ek reel", "3D reel", "story reel", "Segment Zero jaisi reel" or gives no topic and wants a reel. Finds a trending topic itself (YouTube/news trends), writes a 60 s Hindi story script in the Segment Zero story formula (scene-wise, with emotions), sends it and waits for the user's audio, then builds a stylised 3D story reel (own toon characters, low-poly world, one continuous camera with focus pulls, word captions, SFX, -14 LUFS) at that level or better. Lives in animation-studio (not Cinematic-skill2: user, 3 Dec 2026, "use repo ka use mat karna").
+description: 3D STORY REEL - use when the user says "reel bana", "reel banao", "ek reel", "3D reel", "story reel", "Segment Zero jaisi reel", gives a topic and/or a voice-over audio for a reel, or gives no topic and wants a reel. With topic + voice-over: build the whole reel alone, no questions, and send it finished. Finds a trending topic itself (YouTube/news trends), writes a 60 s Hindi story script in the Segment Zero story formula (scene-wise, with emotions), sends it and waits for the user's audio, then builds a stylised 3D story reel (own toon characters, low-poly world, one continuous camera with focus pulls, word captions, SFX, -14 LUFS) at that level or better. Lives in animation-studio (not Cinematic-skill2: user, 3 Dec 2026, "use repo ka use mat karna").
 ---
 
 # 3D story reel (Segment Zero level, our own look)
+
+## Default mode from now on: topic + voice-over in, finished reel out (user, 4 Dec 2026)
+User: "agali baar se aise hi kaam karna hai kyuki mai agali baar sirf topic aur voice over dunga ... aage apne se reel
+banke aani chiye ... ek dam us channel jaisa output ... ek baar cross check bhi kar lena hai ki quality us channel jaisa
+ya usse jyada hai na". So when the user sends a **topic and a voice-over** (one file or parts):
+1. Do **not** ask anything and do not send a script for approval: the voice-over is the script. Start the agents at once.
+2. Audio (step 4 below): join parts, never cut; Scribe word timing → `data/vo.js`.
+3. Research agent: facts of the topic from the voice-over, with sources (`evidence.md`); flag anything wrong in the audio
+   to the user in one line (do not change the audio).
+4. Director: the shot list (`SHOTS.md`) on the voice timing, the sets list; asset agent if the world needs new models.
+5. Production agents (split the shots in 2), SFX agent, edit agent, QA agent, as in the team table.
+6. Checks: `engine/qa.py` **and** the Segment Zero cross-check `engine/sz_check.py` (step 6). Send only when both pass
+   and I have looked at the frames next to the reference sheet.
+7. Send the reel with a 3-line note: what was checked, the SZ check numbers, sources file.
+Without a voice-over (only "reel bana" or a topic): the old flow below (topic → script → wait for the audio).
+SFX: default ElevenLabs sound effects (connected through the proxy, `POST https://api.elevenlabs.io/v1/sound-generation`)
+plus `gen_audio.py`; if the user uploads Epidemic Sound files, use those first.
+
+## The look: Segment Zero level ("ek dam us channel jaisa", user 4 Dec 2026)
+Studied from 13 of their reels (frames: `reels-dec-2026/research/sz_ref/sheet*.jpg`, numbers: `metrics.json`). Their
+quality comes from five things; every reel must have all five:
+1. **Every surface textured**: brick footpaths, wood planks, tiled floors, plaster walls, cobbles (`CINE.TEX.*` +
+   `CINE.texMat`), never a plain flat colour on a big surface.
+2. **Dense clutter**: many small props in every shot (crates, benches, pots, posters, signboards, books, files, bushes,
+   grass clumps), filled shelves; the world looks lived in. Library: `reels-dec-2026/assets/lib` (catalog.json).
+3. **Depth**: a second row of buildings/trees behind, far low-poly hills (`CINE.hills()`), white 3D clouds
+   (`CINE.cloud()`), saturated blue sky, haze only far away.
+4. **Light**: strong warm sun with soft shadows, bright saturated grade (exposure ~1.2, sat ~1.2, grain ≤ .003),
+   depth of field on the background only (subject sharp).
+5. **Camera**: every scene opens wide (character small in a full world), then moves in; one move per shot.
+Characters: **2D paper-cutout puppets** (`engine/puppet.js`, our own design: skin-toned round heads with hair, big ink
+eyes, era clothes) standing in the 3D world, always turned to the camera, casting shadows (like the reference fits its
+2D characters into 3D, but not their white bean/stick design). Engine: `engine/three.cine.js` + `engine/cine.js` +
+`engine/puppet.js`; example **`reels-dec-2026/reel8/`** (`world.js` sets with `WD.use(name)`, `look.html` for stills of
+camera presets). The old `toon.js` 3D-cel look (reel 7) is no longer the standard.
 
 User's order (3 Dec 2026): "bas ham bole ki reel banane ko, tu topic khoj le, aage script, script hamko de dena,
 ham jab audio de denge to usi level ya usse badhiya level ka bana lena, aur kaise kaam karega save kar le".
@@ -118,7 +153,13 @@ User (3 Dec 2026): "ghosting, blending, flickering aur character koi ajeeb harka
    a prop, nothing cut off in the 9:16 safe area, captions on time (±3 frames), Devanagari spelling (nuktas),
    no logo/flag/real-person likeness, licences listed.
 4. Audio is the original length (the voice is never cut), loudness -14 LUFS, -1 dBTP, file plays (ffprobe).
-Tell the user in one line what was checked when sending.
+5. **Segment Zero cross-check** (user, 4 Dec 2026: "cross check bhi kar lena ki quality us channel jaisa ya usse jyada hai"):
+   `python3 engine/sz_check.py reelN` measures colourfulness, detail (textures/clutter), brightness, contrast and
+   sharpness against the reference numbers (`research/sz_ref/metrics.json`); colour, detail and sharpness must reach at
+   least the reference median. Then look at `reelN/qa/sz_check.txt` and `sz_side.jpg` (our frames above the reference
+   sheet) by eye: world density, textures, models, light, character fit. Not as good → fix the weak sets and re-render.
+   Do the same check on the set stills before production starts (make a short mp4 from the stills and run it).
+Tell the user in one line what was checked when sending, with the SZ check result.
 
 ### 7. Deliver
 Send the reel the moment it is ready (SendUserFile), then title / description / hashtags / sources / credits in

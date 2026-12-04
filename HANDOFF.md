@@ -1,12 +1,19 @@
 # HANDOFF: animation-studio (read this first in the next session)
 
-Last updated: 3 Dec 2026. Branch: `ccr-a27d882d-7hhjmx` (everything is committed and pushed).
+Last updated: 4 Dec 2026. Branch: `ccr-a27d882d-7hhjmx` (everything is committed and pushed).
 YouTube channel: **THE REAL ARCHIVE** (@therealarchive_07): documentaries/explainers on geopolitics, science, space, mysteries.
 The user writes in Hinglish (Hindi in Latin script). Reply the same way, short and clear.
 
 ---
 
 ## 1. What to do as soon as the next session starts
+0. **From 4 Dec 2026 the user sends only a topic + voice-over.** Build the whole reel alone (no questions, no script
+   approval), at Segment Zero quality, with agents, and cross-check the quality before sending
+   (`skills/story-reel/SKILL.md`: "Default mode" and "The look"; `reels-dec-2026/engine/sz_check.py`).
+   Unfinished job: **reel 8** = the 1950 World Cup reel remade at that level (`reels-dec-2026/reel8/`, shot list
+   `reel8/SHOTS.md`, same voice as reel 7). Done: asset library (73 models), street/office/pitch sets, look stills
+   (`reel8/lookdev_sets_v2.jpg`). Next: more detail props (asset agent), the other sets (map table, London 1948 rain,
+   Helsinki 1952, empty office, dusk street), production agents for the 22 shots, SFX, render, qa.py + sz_check.py, send.
 1. The 6 Dec-2026 reels are **DONE**: `reels-dec-2026/reelN/reelN.mp4` (9:16, length = voice, audio untouched). Ask the user for feedback / changes.
 2. Reels use the new shared engine in `reels-dec-2026/engine/` (see section 3b), not the old per-page pipeline.
 

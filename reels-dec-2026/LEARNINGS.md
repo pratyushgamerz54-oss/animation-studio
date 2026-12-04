@@ -1,5 +1,13 @@
 # Learnings from the reels (newest first)
 
+## Reel 8 look-dev: Segment Zero level (4 Dec 2026)
+- What makes their look (from 78 frames of 13 reels): textured surfaces everywhere, dense clutter, depth layers (second row, hills, 3D clouds), strong warm sun + saturated grade, wide → close camera. Plain-colour walls/roads and empty footpaths read as "cheap" at once.
+- Characters: the user wants **2D** characters fitted into the 3D world (like theirs), our own design: `puppet.js` paper-cutout puppets, yawed to camera, with shadows. 3D cel characters were rejected.
+- Assets: Sketchfab API through the proxy works (CC-BY/CC0, credits in assets/lib/CREDITS.md); kenney / poly.pizza / quaternius are blocked here. Plain GLTFLoader: no draco/meshopt files.
+- Bokeh blurred the ink outline shells: `bokeh.materialDepth.side = DoubleSide`. Dense sky-dome clouds turned the sky white: use 3D `CINE.cloud()` instead; clouds need high emissive or they go grey.
+- Near-side trees/houses between the camera and the street blocked every shot: keep the camera side open (trees far behind the camera only).
+- Measured check: `engine/sz_check.py` (reel 7 scored below the reference on colour, detail, sharpness; reel 8 sets pass colour/detail, sharpness still low → less DOF on subjects, less grain).
+
 ## Reel 7: 1950 World Cup (3 Dec 2026)
 - **Ghosting:** the `match` transition is a 0.4 s crossfade; between two different camera angles it shows two images at once. Story reels now use hard cuts or `whip`/`zoomin`; `qa.py` flags blended frames at cuts.
 - **Hidden ghosting in transitions:** `zoomin`, `lens` and `burn` blend both shots, and the old `whip` drew 5 see-through copies of both shots. `qa.py` did not catch the whip copies; the `cuts.jpg` sheet did. `whip` is now opaque (each shot drawn once, smeared along the move). Rule: every transition must be opaque; always look at `cuts.jpg`.
