@@ -44,7 +44,7 @@ const CINE = (() => {
     const U = c.bokeh.uniforms; U.focus.value = fd; U.aperture.value = (o.aperture ?? 1) * .0007; U.maxblur.value = o.maxblur ?? .011;
     U.nearClip.value = camera.near; U.farClip.value = camera.far; U.aspect.value = W / H;
     c.bloom.strength = o.bloom ?? .32; c.bloom.threshold = o.bloomTh ?? .86;
-    const g = c.grade.uniforms; g.time.value = NOW; g.vig.value = o.vig ?? .2; g.sat.value = o.sat ?? 1.14; g.grain.value = o.grain ?? .012;
+    const g = c.grade.uniforms; g.time.value = NOW; g.vig.value = o.vig ?? .2; g.sat.value = o.sat ?? 1.14; g.grain.value = o.grain ?? .003;
     if (o.warm != null) { g.gain.value.set(1 + .04 * o.warm, 1, 1 - .05 * o.warm); g.lift.value.set(.015 * o.warm, .01 * o.warm, 0); }
     c.comp.render();
     ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.drawImage(r.domElement, 0, 0); ctx.restore();
@@ -80,6 +80,59 @@ const CINE = (() => {
     const b = new T.Box3().setFromObject(g), sz = b.getSize(new T.Vector3()), k = o.h ? o.h / sz.y : o.w ? o.w / Math.max(sz.x, sz.z) : (o.s ?? 1);
     g.scale.setScalar(k); g.position.set(-(b.min.x + sz.x / 2) * k, -b.min.y * k, -(b.min.z + sz.z / 2) * k); if (o.at) w.position.set(...o.at); if (o.ry) w.rotation.y = o.ry; return w; }
   const has = n => !!lib[n];
+
+
+  /* ---------- painted surface textures (Segment Zero look: every surface has a pattern) ----------
+     TEX.brick(c1,c2,mortar) paving/walls, TEX.planks(c1,c2), TEX.plaster(c1,c2), TEX.tiles(c1,c2), TEX.cobble(c1,c2), TEX.asphalt(c1).
+     Each returns a repeating CanvasTexture; set .repeat to the surface size in metres / tile size. */
+  const TEX = (() => { const R = (i) => hash(i * 1.618 + .37), vary = (g, c, k, i) => { const col = new T.Color(c); col.offsetHSL((R(i) - .5) * .02, (R(i + 1) - .5) * .06, (R(i + 2) - .5) * k); g.fillStyle = '#' + col.getHexString(); };
+    const fin = (cv, rep = 1) => { const t = G3.canvasTex(cv); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.repeat.set(rep, rep); return t; };
+    const dirt = (g, n, a = .07) => { for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${R(i) > .5 ? '255,250,235' : '40,25,15'},${a * R(i + 5)})`; g.beginPath(); g.arc(R(i * 3) * n, R(i * 7) * n, 6 + R(i * 9) * 40, 0, 7); g.fill(); } };
+    return {
+      brick(c1 = '#b5523b', c2 = '#c9694c', mortar = '#e3d2b5', n = 512, rows = 8, cols = 4) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = mortar; g.fillRect(0, 0, n, n); const bh = n / rows, bw = n / cols, m = n / 160;
+        for (let r = 0; r < rows; r++) for (let c = -1; c <= cols; c++) { const x = c * bw + (r % 2) * bw / 2; vary(g, R(r * 17 + c) > .5 ? c1 : c2, .09, r * 31 + c * 7); g.fillRect(x + m, r * bh + m, bw - 2 * m, bh - 2 * m);
+          g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + m, r * bh + m, bw - 2 * m, m * 1.5); g.fillStyle = 'rgba(0,0,0,.10)'; g.fillRect(x + m, r * bh + bh - m * 2.5, bw - 2 * m, m * 1.5); }
+        dirt(g, n, .05); return fin(cv); },
+      planks(c1 = '#8a5a34', c2 = '#9c6a40', n = 512, k = 6) { const cv = mk(n, n), g = cv.getContext('2d'), w = n / k;
+        for (let i = 0; i < k; i++) { vary(g, i % 2 ? c1 : c2, .08, i * 13); g.fillRect(i * w, 0, w, n); g.strokeStyle = 'rgba(40,20,8,.18)'; g.lineWidth = 1.5;
+          for (let j = 0; j < 7; j++) { g.beginPath(); const x0 = i * w + R(i * 9 + j) * w; g.moveTo(x0, 0); g.bezierCurveTo(x0 + 6, n * .3, x0 - 6, n * .6, x0 + 3, n); g.stroke(); }
+          g.fillStyle = 'rgba(25,12,5,.55)'; g.fillRect(i * w, 0, 2.5, n); const cut = R(i * 5) * n; g.fillRect(i * w, cut, w, 2.5);
+          g.fillStyle = 'rgba(30,15,5,.5)'; [[.2, .1], [.8, .1]].forEach(([a]) => { g.beginPath(); g.arc(i * w + w * a, cut + 8, 2.2, 0, 7); g.fill(); }); }
+        return fin(cv); },
+      plaster(c1 = '#e8d9b8', c2 = '#d8c49c', n = 512) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, n, n);
+        for (let i = 0; i < 90; i++) { g.fillStyle = c2; g.globalAlpha = .08 + R(i) * .18; g.beginPath(); g.ellipse(R(i * 3) * n, R(i * 5) * n, 10 + R(i * 7) * 60, 8 + R(i * 11) * 40, R(i) * 3, 0, 7); g.fill(); }
+        g.globalAlpha = .12; g.fillStyle = '#6b5638'; for (let i = 0; i < 12; i++) { const x = R(i * 19) * n; g.fillRect(x, n * .7, 3 + R(i) * 8, n * .3 * R(i * 2)); }   // rain streaks / damp
+        g.globalAlpha = 1; return fin(cv); },
+      tiles(c1 = '#f1ece1', c2 = '#2f7f86', n = 512, k = 4, checker = true) { const cv = mk(n, n), g = cv.getContext('2d'), w = n / k; g.fillStyle = '#d8d0c0'; g.fillRect(0, 0, n, n);
+        for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { vary(g, checker && (i + j) % 2 ? c2 : c1, .05, i * 7 + j * 3); g.fillRect(i * w + 2, j * w + 2, w - 4, w - 4); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(i * w + 2, j * w + 2, w - 4, 5); }
+        return fin(cv); },
+      cobble(c1 = '#a39684', c2 = '#8c7f6e', n = 512) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = '#6d6254'; g.fillRect(0, 0, n, n);
+        for (let r = 0; r < 12; r++) for (let c = 0; c < 11; c++) { const x = (c + (r % 2) * .5) * n / 10.5, y = (r + .5) * n / 12; vary(g, R(r * 11 + c) > .5 ? c1 : c2, .1, r * 23 + c);
+          g.beginPath(); g.ellipse(x, y, n / 24, n / 30, R(r + c) * .4, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.ellipse(x - 2, y - 4, n / 40, n / 70, 0, 0, 7); g.fill(); }
+        return fin(cv); },
+      asphalt(c1 = '#7d776f', n = 512) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, n, n);
+        for (let i = 0; i < 4000; i++) { g.fillStyle = R(i) > .5 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.10)'; g.fillRect(R(i * 3) * n, R(i * 7) * n, 2, 2); }
+        g.strokeStyle = 'rgba(30,25,20,.35)'; g.lineWidth = 1.5; for (let i = 0; i < 8; i++) { let x = R(i * 5) * n, y = R(i * 9) * n; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 6; j++) { x += (R(i * 30 + j) - .5) * 50; y += (R(i * 40 + j) - .5) * 50; g.lineTo(x, y); } g.stroke(); }
+        dirt(g, n, .06); return fin(cv); },
+      grassy(c1 = '#6fa142', c2 = '#8cbc52', n = 512) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, n, n);
+        for (let i = 0; i < 2600; i++) { g.strokeStyle = R(i) > .5 ? c2 : shadeHex(c1, .85); g.lineWidth = 2; const x = R(i * 3) * n, y = R(i * 7) * n; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R(i) - .5) * 4, y - 6 - R(i * 2) * 6); g.stroke(); }
+        return fin(cv); },
+    }; })();
+  function shadeHex(hex, k) { const c = new T.Color(hex); c.multiplyScalar(k); return '#' + c.getHexString(); }
+  /* textured box/plane helpers: rep = metres per texture tile */
+  function texMat(tex, w, h, per = 2, o = {}) { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / per, h / per); return new T.MeshStandardMaterial({map: t, roughness: o.r ?? .92, color: o.col ?? 0xffffff}); }
+
+  /* ---------- far landscape: layered low-poly hills ring + puffy 3D clouds (Segment Zero backgrounds) ---------- */
+  function hills(o = {}) { const g = new T.Group(), layers = o.layers || [[150, 14, '#8aa66a'], [210, 26, '#9fb5a0'], [300, 48, '#b7c6c8']];
+    layers.forEach(([r, hgt, col], li) => { const n = 72, geo = new T.BufferGeometry(), pos = [];
+      for (let i = 0; i < n; i++) { const a0 = i / n * 6.2832, a1 = (i + 1) / n * 6.2832, h0 = hgt * (.35 + .65 * Math.abs(Math.sin(i * .37 + li) * Math.cos(i * .13 + li * 2))) , h1 = hgt * (.35 + .65 * Math.abs(Math.sin((i + 1) * .37 + li) * Math.cos((i + 1) * .13 + li * 2)));
+        const p = (a, rr, y) => [Math.cos(a) * rr, y, Math.sin(a) * rr]; pos.push(...p(a0, r, -2), ...p(a1, r, -2), ...p(a0, r * .97, h0), ...p(a1, r, -2), ...p(a1, r * .97, h1), ...p(a0, r * .97, h0)); }
+      geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+      const m = new T.Mesh(geo, new T.MeshStandardMaterial({color: col, roughness: 1, flatShading: true, side: T.DoubleSide, fog: o.fog ?? false})); g.add(m); });
+    return g; }
+  function cloud(o = {}) { const g = new T.Group(), mat = new T.MeshStandardMaterial({color: 0xffffff, roughness: 1, emissive: o.emis ?? 0xeef2fa, emissiveIntensity: .92, flatShading: false, fog: false}), n = o.n ?? 9, s = o.s ?? 1;
+    for (let i = 0; i < n; i++) { const r = (1.2 + hash(i * 3.3 + (o.seed || 0)) * 1.4) * s, m = new T.Mesh(new T.IcosahedronGeometry(r, 3), mat); m.position.set((i - n / 2) * 1.25 * s + (hash(i * 5.1) - .5) * s, r * .55 + hash(i * 2.2) * s * .8 - (Math.abs(i - n / 2) * .25 * s), (hash(i * 7.3) - .5) * 1.6 * s); m.scale.y = .85; g.add(m); }
+    return g; }
 
   /* ---------- ground + grass ---------- */
   function noiseTex(c1, c2, n = 512, spots = 900, sc = 1) { const cv = mk(n, n), g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, n, n);
@@ -225,5 +278,5 @@ const CINE = (() => {
   const CROSS = {armL: [-1.25, -.95, .9], armR: [-1.25, .95, -.9]};
   const talk = (t, a, b) => (t > a && t < b) ? Math.round((Math.sin(t * 23) * .5 + .5) * 2) : 0;
 
-  return {draw, composer, skyDome, lights, load, inst, has, lib, ground, grass, tick, tree, person, cel, inked, CROSS, talk, noiseTex};
+  return {TEX, texMat, hills, cloud, draw, composer, skyDome, lights, load, inst, has, lib, ground, grass, tick, tree, person, cel, inked, CROSS, talk, noiseTex};
 })();
