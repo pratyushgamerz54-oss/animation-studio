@@ -655,5 +655,608 @@
   "sizeMB": 0.07,
   "scaleHint": 1.0038,
   "note": "pale wooden bench with back. Native bbox 1.153 x 0.797 x 0.48 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.8 m along y."
+ },
+ {
+  "file": "sack_1.glb",
+  "uid": "a850530905a24d97bc4aa83353aba134",
+  "kind": "sack",
+  "faces": 358,
+  "sizeMB": 0.09,
+  "scaleHint": 0.9852,
+  "note": "orange burlap grain sack, tied top, flat colours. Native bbox 0.63 x 0.812 x 0.537 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.8 m along y."
+ },
+ {
+  "file": "sacks_1.glb",
+  "uid": "a850530905a24d97bc4aa83353aba134",
+  "kind": "sack",
+  "faces": 1124,
+  "sizeMB": 0.12,
+  "scaleHint": 0.9852,
+  "note": "pile of 3 orange grain sacks (one lying, one open). Native bbox 1.167 x 0.812 x 1.083 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.8 m along y."
+ },
+ {
+  "file": "barrel_1.glb",
+  "uid": "a850530905a24d97bc4aa83353aba134",
+  "kind": "barrel",
+  "faces": 758,
+  "sizeMB": 0.12,
+  "scaleHint": 0.8065,
+  "note": "chunky cartoon wooden barrel, orange planks, grey hoops. Native bbox 1.23 x 1.24 x 1.23 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1 m along y."
+ },
+ {
+  "file": "barrel_2.glb",
+  "uid": "80c25af6364e446c88529d3c07728f9d",
+  "kind": "barrel",
+  "faces": 466,
+  "sizeMB": 0.59,
+  "scaleHint": 1.1407,
+  "note": "dark-brown stylised wooden barrel with iron hoops. Native bbox 0.759 x 0.789 x 0.759 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.9 m along y."
+ },
+ {
+  "file": "hand_cart_1.glb",
+  "uid": "a850530905a24d97bc4aa83353aba134",
+  "kind": "cart",
+  "faces": 1218,
+  "sizeMB": 0.15,
+  "scaleHint": 0.8919,
+  "note": "small orange wooden hand cart / barrow (push or pull cart). Native bbox 1.6 x 0.811 x 1.794 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.6 m along z."
+ },
+ {
+  "file": "market_stall_1.glb",
+  "uid": "224de833ac6441f095d04df0074c1135",
+  "kind": "market_stall",
+  "faces": 19422,
+  "sizeMB": 0.89,
+  "scaleHint": 0.6288,
+  "note": "wooden market stall, blue cloth awning, crates of fruit and veg around it. Native bbox 7.297 x 4.771 x 5.179 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3 m along y."
+ },
+ {
+  "file": "market_stall_2.glb",
+  "uid": "224de833ac6441f095d04df0074c1135",
+  "kind": "market_stall",
+  "faces": 5732,
+  "sizeMB": 0.27,
+  "scaleHint": 0.6328,
+  "note": "wooden market stall, red cloth awning, crates, barrel and pots. Native bbox 7.214 x 4.741 x 4.295 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3 m along y."
+ },
+ {
+  "file": "market_stall_3.glb",
+  "uid": "224de833ac6441f095d04df0074c1135",
+  "kind": "market_stall",
+  "faces": 3316,
+  "sizeMB": 0.18,
+  "scaleHint": 0.6119,
+  "note": "pottery stall, green cloth awning, clay/blue jugs and red pots. Native bbox 6.239 x 4.903 x 4.288 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3 m along y."
+ },
+ {
+  "file": "market_stall_4.glb",
+  "uid": "bbe61c6b328e419ead8e1a97492c4a86",
+  "kind": "market_stall",
+  "faces": 140,
+  "sizeMB": 0.02,
+  "scaleHint": 0.0099,
+  "note": "red-white striped canopy stall (closed box shape). Native bbox 567.616 x 272.898 x 407.422 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2.7 m along y."
+ },
+ {
+  "file": "cardboard_box_1.glb",
+  "uid": "639d3910535b42a0a019211199aa5c7c",
+  "kind": "crate",
+  "faces": 300,
+  "sizeMB": 0.29,
+  "scaleHint": 0.6468,
+  "note": "closed brown cardboard box with tape. Native bbox 0.916 x 0.773 x 1.339 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.5 m along y."
+ },
+ {
+  "file": "clay_pots_1.glb",
+  "uid": "98d406188b0340b3a7fa47abfa225252",
+  "kind": "pot",
+  "faces": 3770,
+  "sizeMB": 2.89,
+  "scaleHint": 0.2366,
+  "note": "row of 5 terracotta clay pots/jugs. Native bbox 8.363 x 2.536 x 1.65 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.6 m along y."
+ },
+ {
+  "file": "clay_pot_1.glb",
+  "uid": "98d406188b0340b3a7fa47abfa225252",
+  "kind": "pot",
+  "faces": 846,
+  "sizeMB": 0.7,
+  "scaleHint": 0.3104,
+  "note": "single round terracotta clay pot with handles and stopper. Native bbox 2.116 x 1.611 x 1.571 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.5 m along y."
+ },
+ {
+  "file": "planter_1.glb",
+  "uid": "967b4bf23fac4098993776fcfc2d3318",
+  "kind": "plant",
+  "faces": 178,
+  "sizeMB": 0.67,
+  "scaleHint": 0.4127,
+  "note": "long white planter box with tall grass. Native bbox 2.496 x 1.454 x 1.511 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.6 m along y."
+ },
+ {
+  "file": "flower_pot_1.glb",
+  "uid": "967b4bf23fac4098993776fcfc2d3318",
+  "kind": "plant",
+  "faces": 58,
+  "sizeMB": 0.65,
+  "scaleHint": 0.4049,
+  "note": "white square pot with spiky grass plant. Native bbox 1.335 x 1.729 x 1.293 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.7 m along y."
+ },
+ {
+  "file": "fence_wood_1.glb",
+  "uid": "80c25af6364e446c88529d3c07728f9d",
+  "kind": "fence",
+  "faces": 3116,
+  "sizeMB": 0.72,
+  "scaleHint": 1.3749,
+  "note": "dark-brown vertical-plank wooden fence run (4 sections, along z). Native bbox 0.153 x 1.091 x 3.27 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.5 m along y."
+ },
+ {
+  "file": "fence_wood_2.glb",
+  "uid": "80c25af6364e446c88529d3c07728f9d",
+  "kind": "fence",
+  "faces": 1116,
+  "sizeMB": 0.62,
+  "scaleHint": 1.5221,
+  "note": "low brown rail fence run (along z). Native bbox 0.103 x 0.657 x 4.845 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1 m along y."
+ },
+ {
+  "file": "fence_iron_1.glb",
+  "uid": "e6a110d7bbf5480aa5bb6be878bde8fb",
+  "kind": "fence",
+  "faces": 1152,
+  "sizeMB": 0.82,
+  "scaleHint": 0.1986,
+  "note": "black wrought-iron railing section with ball-top posts (along z). Native bbox 1.176 x 7.048 x 12.081 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.4 m along y."
+ },
+ {
+  "file": "signpost_1.glb",
+  "uid": "e440b93204c24a8481fb23265673afe7",
+  "kind": "sign",
+  "faces": 44,
+  "sizeMB": 0.04,
+  "scaleHint": 17.3913,
+  "note": "blank brown wooden signboard on a post (put your own text/texture on it). Native bbox 0.037 x 0.092 x 0.102 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.6 m along y."
+ },
+ {
+  "file": "newspaper_1.glb",
+  "uid": "4fc14ea5129b4ea3b34a22844a6f1b3f",
+  "kind": "paper",
+  "faces": 1158,
+  "sizeMB": 0.12,
+  "scaleHint": 0.0172,
+  "note": "folded newspaper (sports page). Native bbox 16.296 x 2.071 x 23.234 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.4 m along z."
+ },
+ {
+  "file": "post_box_1.glb",
+  "uid": "7734db54cba144c9b5a7020bc341daf3",
+  "kind": "post_box",
+  "faces": 104,
+  "sizeMB": 0.03,
+  "scaleHint": 1.1881,
+  "note": "green pillar post box, flat colour. Native bbox 0.503 x 1.01 x 0.503 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.2 m along y."
+ },
+ {
+  "file": "post_box_2.glb",
+  "uid": "7734db54cba144c9b5a7020bc341daf3",
+  "kind": "post_box",
+  "faces": 222,
+  "sizeMB": 0.03,
+  "scaleHint": 1.0733,
+  "note": "yellow pillar post box with door, flat colour. Native bbox 0.566 x 1.118 x 0.555 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.2 m along y."
+ },
+ {
+  "file": "bus_old_1.glb",
+  "uid": "0390238f86c8436580ce6810db8164a9",
+  "kind": "bus",
+  "faces": 2622,
+  "sizeMB": 1.27,
+  "scaleHint": 1.0586,
+  "note": "old cream/tan bonnet bus (school-bus shape), lightly worn texture. Native bbox 8.49 x 2.834 x 3.134 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3 m along y."
+ },
+ {
+  "file": "bicycles_1.glb",
+  "uid": "fca3293dcac3417ebce7625f5261275c",
+  "kind": "bicycle",
+  "faces": 3110,
+  "sizeMB": 0.11,
+  "scaleHint": 0.9911,
+  "note": "3 parked red bicycles (one mesh), flat colours. Native bbox 2.51 x 1.009 x 1.716 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1 m along y."
+ },
+ {
+  "file": "power_pole_1.glb",
+  "uid": "7734db54cba144c9b5a7020bc341daf3",
+  "kind": "pole",
+  "faces": 4740,
+  "sizeMB": 0.16,
+  "scaleHint": 1.6718,
+  "note": "wooden telegraph/electric pole with cross-arm and 4 wires hanging to one side. Native bbox 7.044 x 4.187 x 1.653 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~7 m along y."
+ },
+ {
+  "file": "power_line_1.glb",
+  "uid": "7734db54cba144c9b5a7020bc341daf3",
+  "kind": "pole",
+  "faces": 8144,
+  "sizeMB": 0.28,
+  "scaleHint": 1.6718,
+  "note": "two wooden telegraph poles with wires between them. Native bbox 7.044 x 4.187 x 5.099 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~7 m along y."
+ },
+ {
+  "file": "brick_wall_1.glb",
+  "uid": "8b3eb0618fb64e818a48e7713828174a",
+  "kind": "wall",
+  "faces": 9504,
+  "sizeMB": 0.56,
+  "scaleHint": 1.0549,
+  "note": "red brick wall piece with staggered brick ends. Native bbox 5.869 x 1.896 x 0.235 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2 m along y."
+ },
+ {
+  "file": "stone_path_1.glb",
+  "uid": "a850530905a24d97bc4aa83353aba134",
+  "kind": "path",
+  "faces": 2160,
+  "sizeMB": 0.14,
+  "scaleHint": 0.994,
+  "note": "strip of pale stepping stones / cobble path. Native bbox 1.799 x 0.096 x 3.521 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3.5 m along z."
+ },
+ {
+  "file": "bookcase_full_1.glb",
+  "uid": "75aa9519195647d99cf1e2d4863dbe87",
+  "kind": "bookshelf",
+  "faces": 2962,
+  "sizeMB": 2.67,
+  "scaleHint": 0.532,
+  "note": "tall antique wooden bookcase FILLED with books, cabinet base. Native bbox 3.835 x 4.511 x 0.679 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2.4 m along y."
+ },
+ {
+  "file": "book_stack_1.glb",
+  "uid": "0ea43f7fdcb7411cb1123b987f297d41",
+  "kind": "book",
+  "faces": 2968,
+  "sizeMB": 1.26,
+  "scaleHint": 0.0093,
+  "note": "stack of 4 old leather books. Native bbox 31.384 x 26.957 x 41.246 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.25 m along y."
+ },
+ {
+  "file": "folder_1.glb",
+  "uid": "ba725589a1074659a7007e596ccf40da",
+  "kind": "paper",
+  "faces": 172,
+  "sizeMB": 0.01,
+  "scaleHint": 0.1007,
+  "note": "manila document folder with papers. Native bbox 3.178 x 0.182 x 2.411 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.32 m along x."
+ },
+ {
+  "file": "envelope_1.glb",
+  "uid": "05cf7039832b4def98bb3f35c52d0b50",
+  "kind": "paper",
+  "faces": 48,
+  "sizeMB": 0.0,
+  "scaleHint": 0.0765,
+  "note": "white opened envelope / letter. Native bbox 2 x 0.295 x 2.616 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.2 m along z."
+ },
+ {
+  "file": "rubber_stamp_1.glb",
+  "uid": "e50d90e18c7743a384fe6c129eb59268",
+  "kind": "stamp",
+  "faces": 932,
+  "sizeMB": 0.05,
+  "scaleHint": 0.0005,
+  "note": "rubber stamp: grey handle on yellow block. Native bbox 166.041 x 200.555 x 96.76 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.1 m along y."
+ },
+ {
+  "file": "calendar_1.glb",
+  "uid": "34dc9661bc38428a81685f2a3131582b",
+  "kind": "calendar",
+  "faces": 360,
+  "sizeMB": 0.01,
+  "scaleHint": 0.1484,
+  "note": "blank tear-off calendar with blue top binding. Native bbox 2 x 2.022 x 0.948 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.3 m along y."
+ },
+ {
+  "file": "picture_frame_1.glb",
+  "uid": "3e6dc5d42e1a4e78a7bad4dac7754cb9",
+  "kind": "frame",
+  "faces": 100,
+  "sizeMB": 0.46,
+  "scaleHint": 1.3089,
+  "note": "wooden picture frame with a photo (dog), standing. Native bbox 0.15 x 0.191 x 0.098 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.25 m along y."
+ },
+ {
+  "file": "rug_1.glb",
+  "uid": "90e8651994e54ea2ab6afa442962595e",
+  "kind": "rug",
+  "faces": 20,
+  "sizeMB": 0.32,
+  "scaleHint": 0.9901,
+  "note": "persian-style red/cream rug. Native bbox 1.997 x 0.06 x 2.828 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2.8 m along z."
+ },
+ {
+  "file": "rug_2.glb",
+  "uid": "90e8651994e54ea2ab6afa442962595e",
+  "kind": "rug",
+  "faces": 20,
+  "sizeMB": 0.32,
+  "scaleHint": 0.9901,
+  "note": "faded beige vintage rug. Native bbox 1.997 x 0.06 x 2.828 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2.8 m along z."
+ },
+ {
+  "file": "rug_3.glb",
+  "uid": "90e8651994e54ea2ab6afa442962595e",
+  "kind": "rug",
+  "faces": 20,
+  "sizeMB": 0.32,
+  "scaleHint": 0.9901,
+  "note": "grey-blue patterned rug. Native bbox 1.997 x 0.06 x 2.828 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~2.8 m along z."
+ },
+ {
+  "file": "wall_shelf_1.glb",
+  "uid": "36d03f7f080a4601ae7faed711c70f8c",
+  "kind": "shelf",
+  "faces": 492,
+  "sizeMB": 0.02,
+  "scaleHint": 1.6,
+  "note": "wooden wall shelf plank with black brackets. Native bbox 0.5 x 0.042 x 0.154 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.8 m along x."
+ },
+ {
+  "file": "coat_stand_1.glb",
+  "uid": "321c50da4e884d528ca3082fa0c328ac",
+  "kind": "coat_stand",
+  "faces": 17116,
+  "sizeMB": 0.31,
+  "scaleHint": 0.2222,
+  "note": "black bentwood coat stand. Native bbox 2.308 x 8.1 x 2.308 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.8 m along y."
+ },
+ {
+  "file": "radio_old_1.glb",
+  "uid": "e2b64f5031fa45e8be661a89baeae3f0",
+  "kind": "radio",
+  "faces": 1894,
+  "sizeMB": 0.73,
+  "scaleHint": 0.2852,
+  "note": "1950s wooden valve radio with dial. Native bbox 2 x 1.052 x 0.972 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.3 m along y."
+ },
+ {
+  "file": "inkwell_1.glb",
+  "uid": "45f2edb1e1f44a449850b9d8b771c939",
+  "kind": "inkwell",
+  "faces": 922,
+  "sizeMB": 0.98,
+  "scaleHint": 0.0326,
+  "note": "dark glass inkwell with purple feather quill. Native bbox 3.6 x 6.137 x 5.942 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.2 m along y."
+ },
+ {
+  "file": "lantern_1.glb",
+  "uid": "419ed247481e447095305cd99e8f4a63",
+  "kind": "lamp",
+  "faces": 960,
+  "sizeMB": 0.06,
+  "scaleHint": 0.9211,
+  "note": "red/orange oil lantern with handle. Native bbox 0.192 x 0.38 x 0.192 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.35 m along y."
+ },
+ {
+  "file": "plant_pot_1.glb",
+  "uid": "b8950690664342a497154a8ad2787566",
+  "kind": "plant",
+  "faces": 1495,
+  "sizeMB": 0.09,
+  "scaleHint": 0.5482,
+  "note": "white pot with leafy flowering plant. Native bbox 0.841 x 0.912 x 0.755 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.5 m along y."
+ },
+ {
+  "file": "plant_pot_2.glb",
+  "uid": "bc7f26baef2a45d18dbd9a5d6d2ec565",
+  "kind": "plant",
+  "faces": 533,
+  "sizeMB": 0.05,
+  "scaleHint": 0.7098,
+  "note": "white pot with tall leafy plant. Native bbox 0.62 x 1.268 x 0.591 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.9 m along y."
+ },
+ {
+  "file": "safe_1.glb",
+  "uid": "8f5ed6f1b2f0400f8630349e7b484a99",
+  "kind": "safe",
+  "faces": 1090,
+  "sizeMB": 0.8,
+  "scaleHint": 0.1745,
+  "note": "old black iron safe with dial. Native bbox 3.647 x 5.158 x 4.943 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.9 m along y."
+ },
+ {
+  "file": "cash_stack_1.glb",
+  "uid": "4368d88ee80f453dbbdbf78784bc32ad",
+  "kind": "money",
+  "faces": 29328,
+  "sizeMB": 0.58,
+  "scaleHint": 0.119,
+  "note": "cartoon green banknote stacks. Native bbox 5.971 x 2.1 x 7.75 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.25 m along y."
+ },
+ {
+  "file": "coin_stack_1.glb",
+  "uid": "4368d88ee80f453dbbdbf78784bc32ad",
+  "kind": "money",
+  "faces": 24084,
+  "sizeMB": 0.45,
+  "scaleHint": 0.0444,
+  "note": "cartoon gold coin stacks. Native bbox 5.18 x 4.503 x 4.819 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.2 m along y."
+ },
+ {
+  "file": "coin_pile_1.glb",
+  "uid": "87f6623ee777473bb3f16de95f106527",
+  "kind": "money",
+  "faces": 332,
+  "sizeMB": 0.01,
+  "scaleHint": 0.4202,
+  "note": "pile of gold coins. Native bbox 1.283 x 0.357 x 1.026 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.15 m along y."
+ },
+ {
+  "file": "grandstand_1.glb",
+  "uid": "f47b51bcda6e449495795c66eb7089a9",
+  "kind": "stands",
+  "faces": 14008,
+  "sizeMB": 2.29,
+  "scaleHint": 0.3213,
+  "note": "long steel grandstand with seat rows (no crowd), frame style. Native bbox 28.304 x 28.007 x 68.725 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~9 m along y."
+ },
+ {
+  "file": "locker_1.glb",
+  "uid": "3c2bea736afa481aa2e74a568655b831",
+  "kind": "locker",
+  "faces": 8677,
+  "sizeMB": 1.14,
+  "scaleHint": 0.8155,
+  "note": "pair of dark metal lockers, one door open. Native bbox 0.926 x 2.33 x 1.68 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.9 m along y."
+ },
+ {
+  "file": "umbrella_1.glb",
+  "uid": "8a3fb1f7fe9a483aa96b6f7b0969b7a4",
+  "kind": "umbrella",
+  "faces": 706,
+  "sizeMB": 0.01,
+  "scaleHint": 0.6818,
+  "note": "open black umbrella, held (handle down). Native bbox 1.903 x 1.32 x 1.906 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.9 m along y."
+ },
+ {
+  "file": "turnstile_1.glb",
+  "uid": "12536f966f9048dcba7e33fa08d9d6b5",
+  "kind": "turnstile",
+  "faces": 642,
+  "sizeMB": 0.06,
+  "scaleHint": 0.0097,
+  "note": "grey turnstiles with railing (stadium entrance). Native bbox 115 x 113 x 198.484 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.1 m along y."
+ },
+ {
+  "file": "mountain_1.glb",
+  "uid": "dabda46f9be2416c93a4b584be17786b",
+  "kind": "mountain",
+  "faces": 5137,
+  "sizeMB": 0.4,
+  "scaleHint": 130.7759,
+  "note": "low-poly grey mountain with snow caps (backdrop). Native bbox 5.734 x 2.294 x 6.031 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~300 m along y."
+ },
+ {
+  "file": "cloud_3.glb",
+  "uid": "2298341e0585451e83aa2a363f5949bf",
+  "kind": "cloud",
+  "faces": 220,
+  "sizeMB": 0.02,
+  "scaleHint": 4.2283,
+  "note": "tall puffy faceted white cloud. Native bbox 1.861 x 1.892 x 0.722 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~8 m along y."
+ },
+ {
+  "file": "cloud_4.glb",
+  "uid": "2298341e0585451e83aa2a363f5949bf",
+  "kind": "cloud",
+  "faces": 470,
+  "sizeMB": 0.04,
+  "scaleHint": 4.3403,
+  "note": "long flat faceted white cloud. Native bbox 2.853 x 1.152 x 0.429 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~5 m along y."
+ },
+ {
+  "file": "cloud_5.glb",
+  "uid": "2298341e0585451e83aa2a363f5949bf",
+  "kind": "cloud",
+  "faces": 84,
+  "sizeMB": 0.01,
+  "scaleHint": 4.5413,
+  "note": "medium faceted white cloud. Native bbox 2.475 x 1.101 x 0.634 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~5 m along y."
+ },
+ {
+  "file": "rocks_3.glb",
+  "uid": "7c60b4d1b8ab4187965f30c5e0212fc0",
+  "kind": "rock",
+  "faces": 600,
+  "sizeMB": 0.44,
+  "scaleHint": 0.885,
+  "note": "stylised pale rock cluster (tall). Native bbox 1.9 x 1.695 x 1.586 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~1.5 m along y."
+ },
+ {
+  "file": "rocks_4.glb",
+  "uid": "7c60b4d1b8ab4187965f30c5e0212fc0",
+  "kind": "rock",
+  "faces": 1438,
+  "sizeMB": 0.46,
+  "scaleHint": 1.0135,
+  "note": "stylised pale low boulder. Native bbox 2.184 x 0.888 x 1.608 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.9 m along y."
+ },
+ {
+  "file": "tree_autumn_5.glb",
+  "uid": "7d8a6d2a13314a7da9df586d225b0b61",
+  "kind": "tree",
+  "faces": 4756,
+  "sizeMB": 0.09,
+  "scaleHint": 0.9396,
+  "note": "tall orange autumn tree, rounded blob canopy. Native bbox 3.412 x 7.45 x 3.594 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~7 m along y."
+ },
+ {
+  "file": "tree_autumn_6.glb",
+  "uid": "7d8a6d2a13314a7da9df586d225b0b61",
+  "kind": "tree",
+  "faces": 4756,
+  "sizeMB": 0.09,
+  "scaleHint": 0.9223,
+  "note": "tall orange autumn tree, layered canopy. Native bbox 3.529 x 7.59 x 3.103 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~7 m along y."
+ },
+ {
+  "file": "tree_round_4.glb",
+  "uid": "7d8a6d2a13314a7da9df586d225b0b61",
+  "kind": "tree",
+  "faces": 1504,
+  "sizeMB": 0.03,
+  "scaleHint": 0.855,
+  "note": "green round blob tree (same pack as autumn 5/6). Native bbox 3.928 x 5.848 x 3.891 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~5 m along y."
+ },
+ {
+  "file": "tree_birch_1.glb",
+  "uid": "f0203eb84beb4d638d148e2116f5dbf7",
+  "kind": "tree",
+  "faces": 1752,
+  "sizeMB": 0.16,
+  "scaleHint": 0.0064,
+  "note": "stylised birch, white trunk, red/pink autumn canopy. Native bbox 526.086 x 936.968 x 483.458 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~6 m along y."
+ },
+ {
+  "file": "grass_flowers_1.glb",
+  "uid": "9e80530909f84da9bc226273974f75f1",
+  "kind": "flowers",
+  "faces": 4072,
+  "sizeMB": 0.17,
+  "scaleHint": 1.7241,
+  "note": "grass clump with pink, yellow and blue flowers. Native bbox 0.399 x 0.232 x 0.333 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.4 m along y."
+ },
+ {
+  "file": "paper_plane_1.glb",
+  "uid": "0967ab4a9c654a569a13ea1f8d9dca0c",
+  "kind": "paper",
+  "faces": 196,
+  "sizeMB": 0.03,
+  "scaleHint": 0.5076,
+  "note": "white paper plane. Native bbox 0.398 x 0.029 x 0.591 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.3 m along z."
+ },
+ {
+  "file": "rowboat_1.glb",
+  "uid": "87f6623ee777473bb3f16de95f106527",
+  "kind": "boat",
+  "faces": 988,
+  "sizeMB": 0.03,
+  "scaleHint": 0.7541,
+  "note": "small wooden rowboat. Native bbox 1.632 x 1.044 x 4.641 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~3.5 m along z."
+ },
+ {
+  "file": "compass_1.glb",
+  "uid": "87f6623ee777473bb3f16de95f106527",
+  "kind": "compass",
+  "faces": 184,
+  "sizeMB": 0.01,
+  "scaleHint": 0.5333,
+  "note": "brass compass, flat, gold rim. Native bbox 0.15 x 0.02 x 0.167 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.08 m along x."
+ },
+ {
+  "file": "veg_crates_1.glb",
+  "uid": "639d3910535b42a0a019211199aa5c7c",
+  "kind": "crate",
+  "faces": 48977,
+  "sizeMB": 2.05,
+  "scaleHint": 0.4673,
+  "note": "4 green vegetable crates (aubergine, grapes, bananas, greens) for a vendor stall. Native bbox 4.608 x 1.07 x 3.376 (x,y,z); Y-up, centred on x/z, base at y=0. scaleHint = multiply to get ~0.5 m along y."
  }
 ]
