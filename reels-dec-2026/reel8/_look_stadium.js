@@ -7,7 +7,7 @@ const CAMS = [
   ['helsinki', [14, 7, 34], [-14, 14, -40], 'hel'],
   ['helsinki', [3, 2.6, 13], [1, 1.6, 0], 'hel'],
   ['helsinki', [19, 3.4, -13], [26, 5, -28], 'hel'],
-  ['locker', [3.0, 2.2, 6.0], [-.6, 1.1, -1.2], 'lock'],
+  ['locker', [2.0, 2.0, 6.4], [-.3, 1.15, -.6], 'lock'],
   ['locker', [.6, 1.5, 3.2], [-.4, .9, .3], 'lock'],
   ['locker', [.45, 1.55, 2.1], [-.4, .5, .45], 'lock'],
 ];
@@ -17,11 +17,11 @@ const S8 = [{ tin: null, noHud: true, draw(t) { const [set, p, l, who] = CAMS[Ma
   if (who === 'lon' || who === 'lonFeet') { const L = WD.P.london; L.tick(t);
     L.ind.forEach((q, i) => { q.root.position.set(-1.6 + i * 1.1, 0, 3.4 - (i % 2) * .7); q.pose({walk: t * 6 + i, face: ['proud', 'determined', 'smile', 'determined', 'smile'][i]}); });
     L.fra.forEach((q, i) => { q.root.position.set(2.5 + i * 1.3, 0, -.5 - (i % 2) * .9); q.pose({face: 'smug'}); }); L.ball.position.set(.8, 0, 4.4);
-    f = who === 'lonFeet' ? L.ind[1].root : L.ind[0].head; ex = p[1] > 8 ? 1.05 : 1.2; warm = -.4; sat = 1.1; ap = who === 'lon' && p[1] > 8 ? .2 : .8; }
+    f = who === 'lonFeet' ? L.ind[1].root : L.ind[0].head; ex = p[1] > 8 ? 1.1 : 1.2; warm = -.1; sat = 1.3; ap = who === 'lon' && p[1] > 8 ? .1 : .35; }
   if (who === 'hel') { const P = WD.P.helsinki; P.ind.forEach((q, i) => { q.root.position.set(-1.6 + i * 1.1, 0, 3.4 - (i % 2) * .7); q.pose({face: 'sad', nod: .2}); });
     P.yug.forEach((q, i) => { q.root.position.set(2.5 + i * 1.3, 0, -.5 - (i % 2) * .9); q.pose({face: 'smile', armR: i === 0 ? 2.6 : .1}); }); P.setScore('YUGOSLAVIA', Math.min(10, Math.floor((t - 4) * 6)), 'INDIA', 1);
-    f = P.ind[0].head; ap = p[1] > 8 ? .2 : .8; ex = 1.1; }
-  if (who === 'lock') { const K = WD.P.locker; K.players[0].pose({face: 'thinking', armR: .8}); K.players[1].pose({face: 'proud'}); f = Math.floor(t) === 9 ? K.box.root : K.players[0].head; ex = 1.2; warm = 1; ap = .8; }
+    f = p[1] > 6 ? 60 : P.ind[0].head; ap = p[1] > 6 ? .05 : .35; ex = 1.1; sat = 1.3; }
+  if (who === 'lock') { const K = WD.P.locker; K.players[0].pose({face: 'thinking', armR: .8}); K.players[1].pose({face: 'proud'}); f = Math.floor(t) >= 8 ? K.box.root : 5; ex = 1.2; warm = .8; sat = 1.4; ap = Math.floor(t) >= 8 ? .5 : .15; }
   CINE.draw(WD.scene, WD.camera, {focus: f, aperture: ap, exposure: ex, warm, sat, bloom: .25});
 }}];
 REEL({scenes: S8, file: 8, tag: 'STORY', accent: '#c7372f', capBox: 'rgba(0,0,0,0)', capMax: 2, capLen: 12, capSize: 76, capY: 1500, tail: 1.8});

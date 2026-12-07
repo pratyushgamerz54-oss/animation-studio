@@ -141,7 +141,7 @@
     for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(90,70,50,${.05 + hash(i * 3) * .1})`; g.beginPath(); g.arc(hash(i * 5) * w, hash(i * 7) * h, 3 + hash(i) * 20, 0, 7); g.fill(); }   // weathering
     g.fillStyle = 'rgba(200,210,220,.10)'; for (let i = 0; i < 30; i++) g.fillRect(hash(i * 11) * w, 0, 2, h * (.3 + hash(i) * .7));   // wet streaks
   };
-  const drawModernBoard = (g, w, h, a, na, b, nb) => { g.fillStyle = '#121517'; g.fillRect(0, 0, w, h);
+  const drawModernBoard = (g, w, h, a, na, b, nb) => { g.fillStyle = '#123247'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#e8e2cf'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28);
     g.fillStyle = '#f3ecd6'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = `700 ${h * .1}px ${SERIF}`; g.fillText('XV OLYMPIA  ·  HELSINKI 1952', w / 2, h * .14);
     [[a, na, .42], [b, nb, .72]].forEach(([nm, sc, y]) => { g.textAlign = 'left'; g.fillStyle = '#f6f0dc'; g.font = `900 ${h * .17}px ${FONT}`; g.fillText(nm, w * .06, h * y, w * .62);
@@ -175,8 +175,8 @@
         m.position.set((hash(i * 7) - .5) * (i < 14 ? 22 : 64), .02, (hash(i * 11) - .5) * (i < 14 ? 16 : 40)); O.add(m); puddles.push(m); }
       // stands: far main stand with roof + near stand + code terraces, wooden bleachers at the ends
       const coats = ['#3b3a3f', '#5a4b3c', '#2e3540', '#6b6156', '#4a4f58', '#7a5a3a', '#8a8172', '#283040', '#b9ad96', '#6e3b32', '#44523f'];
-      const cw = {coats, skins: ['#e6bf9c', '#d9a982', '#c99a78', '#efcaa8'], hatCols: ['#2b2622', '#4a3f35', '#3a3f48', '#5d5448'], hats: .5, umb: .42,
-        umbCols: ['#1d1d22', '#1d1d22', '#1d1d22', '#26262c', '#b23a2e', '#2f5f9e', '#e2b33b', '#3f7a4a', '#7a3f6e', '#d8d2c4', '#c96a2a']};
+      const cw = {coats, skins: ['#e6bf9c', '#d9a982', '#c99a78', '#efcaa8'], hatCols: ['#2b2622', '#4a3f35', '#3a3f48', '#5d5448'], hats: .5, umb: .5,
+        umbCols: ['#1d1d22', '#1d1d22', '#26262c', '#c23a2e', '#2f62b0', '#e8b52b', '#3f8a4a', '#8a3f7e', '#d8d2c4', '#d9692a', '#c23a2e', '#2f62b0']};
       const far = stand(O, {at: [0, -27.4], L: 92, rows: 14, roof: true, crowd: Object.assign({seed: 1}, cw), c1: '#8d8b84', c2: '#6e6c66', aisle: 15, fascia: '#ddd6c4'});
       stand(O, {at: [0, 27.4], ry: Math.PI, L: 92, rows: 10, crowd: Object.assign({seed: 2}, cw), c1: '#8d8b84', c2: '#6e6c66', aisle: 15});
       [-1, 1].forEach(s => { stand(O, {at: [s * 41, 0], ry: -s * Math.PI / 2, L: 44, rows: 9, crowd: Object.assign({seed: 3 + s}, cw), c1: '#86847d', c2: '#6a6862', base: 1.1}); });
@@ -284,8 +284,8 @@
     env: {sun: [-9, 4.2, 1.2], int: 5.5, col: 0xffe0b0, hemi: .7, fog: 0x2b2118, near: 14, far: 45, area: 7},
     build(g) { const O = new T.Group(); O.position.set(...SETS.locker.at); g.add(O); const X = CINE.TEX, tm = CINE.texMat;
       const RW = 8, RD = 7, RH = 3.4;
-      const fl = new T.Mesh(new T.PlaneGeometry(RW + 4, RD + 4), tm(X.tiles('#d9d2c2', '#3b3a38', 512, 8, true), RW + 4, RD + 4, 1.6)); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; fl.material.roughness = .45; O.add(fl);
-      const tilesW = X.tiles('#ece7da', '#3f7f6e', 512, 8, false), pl = X.plaster('#e2d6b6', '#c8b48c');
+      const fl = new T.Mesh(new T.PlaneGeometry(RW + 4, RD + 4), tm(X.tiles('#e2d6bc', '#7a2e24', 512, 8, true), RW + 4, RD + 4, 1.6)); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; fl.material.roughness = .45; O.add(fl);
+      const tilesW = X.tiles('#e9e2cc', '#2f8a78', 512, 8, false), pl = X.plaster('#e2d6b6', '#c8b48c');
       const wall = (w, x, z, ry, y0 = 0, h = RH) => { const g2 = new T.Group(); g2.position.set(x, 0, z); g2.rotation.y = ry; O.add(g2);
         const lo = Math.max(0, Math.min(1.35, y0 + h) - y0); if (lo > 0) mesh(g2, new T.BoxGeometry(w, lo, .2), tm(tilesW, w, lo, 1.2), 0, y0 + lo / 2, 0);
         const hi = h - lo; if (hi > 0) mesh(g2, new T.BoxGeometry(w, hi, .2), tm(pl, w, hi, 2.5), 0, y0 + lo + hi / 2, 0);
@@ -314,7 +314,7 @@
         g2.fillStyle = '#b8b2a2'; g2.fillRect(126, 220, 12, 50);
         for (let k = 0; k < 30; k++) { g2.fillStyle = `rgba(${hash(k * n) > .5 ? '255,255,255' : '50,30,20'},${.06 + hash(k * 3 + n) * .15})`; g2.fillRect(hash(k * 5 + n) * 160, hash(k * 7 + n) * 480, 3 + hash(k) * 14, 2 + hash(k * 2) * 10); }
         return ctex(cv); };
-      const lockers = []; for (let i = 0; i < 10; i++) { const x = -3.3 + i * .66, col = ['#7f9a86', '#76917d', '#86a08c'][i % 3], body = std(col, {roughness: .55, metalness: .25});
+      const lockers = []; for (let i = 0; i < 10; i++) { const x = -3.3 + i * .66, col = ['#3f8a74', '#37806b', '#46947c'][i % 3], body = std(col, {roughness: .55, metalness: .25});
         const Lk = new T.Group(); Lk.position.set(x, 0, -RD / 2 + .38); O.add(Lk); mesh(Lk, new T.BoxGeometry(.64, 1.95, .52), body, 0, .975 + .08, 0);
         mesh(Lk, new T.BoxGeometry(.64, .08, .52), std('#3a3a36'), 0, .04, 0);
         const open = i === 3 || i === 7, door = new T.Group(); door.position.set(-.3, 0, .27); Lk.add(door); door.rotation.y = open ? -1.9 : 0;
@@ -381,8 +381,25 @@
       mesh(O, new T.CylinderGeometry(.008, .008, .8, 4), std('#222'), 0, RH - .4, .2, {cast: false}); mesh(O, new T.ConeGeometry(.25, .18, 14, 1, true), std('#2f4a3c', {side: T.DoubleSide, roughness: .4}), 0, RH - .85, .2, {cast: false});
       const bulb = new T.Mesh(new T.SphereGeometry(.06, 8, 6), new T.MeshBasicMaterial({color: 0xfff0c0, toneMapped: false})); bulb.position.set(0, RH - .95, .2); O.add(bulb);
       const pl2 = new T.PointLight(0xffd8a0, 2.2, 7, 1.6); pl2.position.set(0, RH - 1.05, .2); O.add(pl2);
+      // more clutter: things on top of the lockers, bunting, fixture sheets, a coat stand, kit bags
+      [[-3.0, 'crate_1', .35], [-1.4, 'crates_1', .45], [1.9, 'crate_1', .3]].forEach(([x, n, h], k) => put(O, n, {h, at: [x, 2.13, -RD / 2 + .38], ry: hash(k) * .6 - .3}));
+      put(O, 'ball_vintage_1', {h: .22, at: [-.3, 2.13, -RD / 2 + .35]}); put(O, 'ball_vintage_1', {h: .22, at: [.05, 2.13, -RD / 2 + .42]}); put(O, 'ball_vintage_1', {h: .22, at: [-2.3, 2.13, -RD / 2 + .4]});
+      [[.6, '#7a2e24'], [1.0, '#2f62b0'], [3.0, '#e8b52b']].forEach(([x, c]) => mesh(O, new T.BoxGeometry(.5, .18, .34), std(c, {roughness: .8}), x, 2.22, -RD / 2 + .38));   // suitcases / kit cases
+      { const pts = [], cols = ['#c23a2e', '#f2eee4', '#2f62b0', '#e8b52b', '#3f8a4a']; for (let i = 0; i < 26; i++) { const x = -3.8 + i * .3, sag = Math.sin(((i % 13) / 13) * Math.PI) * .25; pts.push({p: [x, 2.95 - sag, -RD / 2 + .14], rx: 0, c: cols[i % 5], s: [1, 1, 1]}); }
+        const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-.11, 0, 0, .11, 0, 0, 0, -.24, 0], 3)); tri.computeVertexNormals();
+        instanced(O, tri, std(0xffffff, {side: T.DoubleSide, roughness: .8}), pts); }
+      const sheet = (lines, title, bg = '#efe6cf') => { const cv = mk(256, 340), g2 = cv.getContext('2d'); g2.fillStyle = bg; g2.fillRect(0, 0, 256, 340); g2.fillStyle = '#7a2e24'; g2.font = `900 26px ${FONT}`; g2.textAlign = 'center'; g2.fillText(title, 128, 40);
+        g2.fillStyle = '#2a241c'; g2.font = `600 17px ${SERIF}`; g2.textAlign = 'left'; lines.forEach((l, i) => g2.fillText(l, 22, 80 + i * 26)); g2.strokeStyle = 'rgba(0,0,0,.25)'; g2.strokeRect(8, 8, 240, 324); return ctex(cv); };
+      [[-1.0, 2.55, sheet(['SAT  v  MOHUN B.', 'WED  v  EAST B.', 'SAT  v  MOHAMMEDAN', 'SUN  v  POLICE A.C.', 'TUE  v  ARYAN', 'SAT  v  KALIGHAT'], 'FIXTURES')], [3.3, 1.75, sheet(['1. NO BOOTS ON', '   THE BENCHES', '2. KIT TO BE', '   HUNG UP', '3. TRAINING 6 AM', '4. QUIET PLEASE'], 'RULES', '#e8e0c8')]].forEach(([x, y, t]) =>
+        mesh(O, new T.PlaneGeometry(.5, .66), new T.MeshStandardMaterial({map: t, roughness: .9}), x, y, -RD / 2 + .11, {cast: false}));
+      const pen = mk(256, 128), pq = pen.getContext('2d'); pq.fillStyle = '#c23a2e'; pq.beginPath(); pq.moveTo(0, 0); pq.lineTo(256, 64); pq.lineTo(0, 128); pq.fill(); pq.fillStyle = '#f2eee4'; pq.font = `900 30px ${FONT}`; pq.fillText('CHAMPIONS', 12, 74);
+      mesh(O, new T.PlaneGeometry(1.0, .5), new T.MeshStandardMaterial({map: ctex(pen), transparent: true, alphaTest: .4, side: T.DoubleSide}), 2.4, 2.75, -RD / 2 + .12, {cast: false});
+      const stand2 = new T.Group(); stand2.position.set(3.4, 0, .9); O.add(stand2); mesh(stand2, new T.CylinderGeometry(.03, .03, 1.9, 6), std('#4a2e1a'), 0, .95, 0); mesh(stand2, new T.CylinderGeometry(.22, .25, .05, 10), std('#4a2e1a'), 0, .03, 0);
+      [[0, '#3b3a3f'], [1.6, '#6e5a3a']].forEach(([a, c]) => { const coat = mesh(stand2, new T.BoxGeometry(.42, .9, .14), std(c, {roughness: .95}), Math.sin(a) * .16, 1.38, Math.cos(a) * .16, {ry: a}); coat.scale.set(1, 1, 1); });
+      mesh(stand2, new T.CylinderGeometry(.12, .16, .1, 12), std('#2b2622'), .05, 1.92, 0);   // hat on the stand
+      [[-3.3, .6, '#5a5040'], [3.1, -2.2, '#3a4a5a']].forEach(([x, z, c]) => mesh(O, new T.SphereGeometry(.28, 10, 8), std(c, {roughness: .85}), x, .2, z).scale.set(1.5, .7, 1));
       // players
-      const players = [0, 1].map(i => { const p = indKit(i === 0 ? 1 : 0, {feet: i === 0 ? 'bare' : 'boots', socks: i === 0 ? null : '#1f2b55'}); p.root.position.set(i === 0 ? -1.7 : 2.2, 0, i === 0 ? 1.3 : 1.0); O.add(p.root); p.pose({face: i === 0 ? 'thinking' : 'proud'}); return p; });
+      const players = [0, 1].map(i => { const p = indKit(i === 0 ? 1 : 0, {feet: i === 0 ? 'bare' : 'boots', socks: i === 0 ? null : '#1f2b55'}); p.root.position.set(i === 0 ? -1.6 : 1.5, 0, i === 0 ? 1.1 : .4); O.add(p.root); p.pose({face: i === 0 ? 'thinking' : 'proud'}); return p; });
       WD.P.locker = {root: O, box: {root: BX, lid}, boots, players, bench: benchC, lockers};
     }};
 })();
