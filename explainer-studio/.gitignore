@@ -1,0 +1,15 @@
+# Rebuilt by setup/setup_explainer.sh or npm ci — never in git
+post/node_modules/
+post/out/
+post/.remotion/
+post/build/
+**/node_modules/
+# Render frames live in the scratchpad; only final MP4s / small previews are committed
+**/frames/
+**/final_frames/
+**/preview_frames/
+*.exr
+*.blend1
+__pycache__/
+qa/tests/_out/
+qa/tests/out/
