@@ -19,3 +19,6 @@
 - Word timing: ElevenLabs Scribe (through the proxy) is fast and accurate for Hindi; local faster-whisper took 10+ min for 19 s on CPU.
 - The user's audio came in 7 parts: joined in order, nothing trimmed; the reel is voice + 0.25 s lead + end card.
 - Framing: check stills for faces hidden behind props (the kid behind the telegram) and close cameras cutting labels.
+- 9:16 at fov 34 is only ~2 m wide at 6 m: interior wide shots need fov ~58 or a camera inside the room (rooms have no front wall; a camera outside sees sky past the ceiling).
+- India on any map: full official outline (all of J&K and Ladakh); check map labels of neighbours don't print over India (user, 7 Dec 2026).
+- Map detail score rose only when names/symbols were printed on the land itself (one canvas in map coordinates across all land pieces), not by tiling a generic texture.
