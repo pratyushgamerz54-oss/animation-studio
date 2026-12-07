@@ -23,7 +23,7 @@ SFX: default ElevenLabs sound effects (connected through the proxy, `POST https:
 plus `gen_audio.py`; if the user uploads Epidemic Sound files, use those first.
 
 ## The look: Segment Zero level ("ek dam us channel jaisa", user 4 Dec 2026)
-Studied from 13 of their reels (frames: `reels-dec-2026/research/sz_ref/sheet*.jpg`, numbers: `metrics.json`). Their
+Studied from 13 of their reels (frames: `reels-dec-2026/research/sz_ref/sheet*.jpg`, numbers: `metrics.json`; objects and environments: `reels-dec-2026/research/segment-zero-objects.md`, user 7 Dec 2026: "jo jo object wo use karta hai waisa hi lena hai"). Their
 quality comes from five things; every reel must have all five:
 1. **Every surface textured**: brick footpaths, wood planks, tiled floors, plaster walls, cobbles (`CINE.TEX.*` +
    `CINE.texMat`), never a plain flat colour on a big surface.
@@ -88,6 +88,10 @@ Every fact with 1-2 sources (URL), status Verified / Disputed / Unverified, and 
 differ between sources are said as "करीब / अंदाज़न" or left out. No fact without a source.
 
 ### 3. Script (the one stop) → `reels-dec-2026/<slug>/Voice-over/script.md`
+**Write it with `skills/storytelling-engine/SKILL.md` (MASTER STORYTELLING ENGINE, user, 7 Dec 2026: "agli baar se story
+likhna use karke ... bas story hi script").** It wins over the older formula below where they differ: send the user
+only the narration-ready Hindi script (dialogue where it fits), no 3D visual notes, no scene-wise camera/animation notes;
+the shot list stays our own internal file (`SHOTS.md`). Sources stay in `evidence.md`.
 - Hindi, spoken style, **150-170 words** (~60 s; the audio decides the final length).
 - Formula (from the reference study):
   1. **Hook 0-5 s**: drop into the strange moment. No "नमस्कार", no "आज हम बात करेंगे".

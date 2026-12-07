@@ -10,4 +10,5 @@ Rules from the user:
 - Do not use or change pratyushgamerz54-oss/Cinematic-skill2 (user, 3 Dec 2026).
 - Before sending any reel: run `reels-dec-2026/engine/qa.py` and look at the frames; no ghosting, flicker or weird character moves (user, 3 Dec 2026).
 - From 4 Dec 2026 the user sends only a topic + voice-over: build the whole reel alone (no questions, no script approval) at Segment Zero quality (textured, dense 3D world, 2D puppet characters: `skills/story-reel/SKILL.md` "Default mode" and "The look"), and before sending cross-check it with `reels-dec-2026/engine/sz_check.py` and by eye against `reels-dec-2026/research/sz_ref/`: same quality or better.
+- Every story/script/voice-over text: write it with `skills/storytelling-engine/SKILL.md` (MASTER STORYTELLING ENGINE, user, 7 Dec 2026) and send only the narration-ready script (no shot lists or visual notes unless asked).
 - Every reel: use agents (research, script, production, SFX, QA), in parallel where possible (user, 3 Dec 2026: "agent hi use karna"); keep improving the skill after every reel (`reels-dec-2026/LEARNINGS.md`).

@@ -37,5 +37,5 @@ bloom, warm grade, 2D-look ink characters. Rules:
 | 21 | अपनी राय कमेंट में | street at dusk | Kid walks out to a street pitch where children play football; end question on a chalkboard + "फ़ॉलो करें" |
 
 ## Notes for production (director, 4 Dec 2026)
-- Map set (`sets/map.js`, `WD.P.map`): cameras in the set agent report (wide (2.4,2.9,305.4)→(-0.4,1,299); India close (0.62,1.32,300.42)→(0.66,0.98,299.85); Brazil close (-0.86,1.3,300.82)→(-0.96,0.98,300.25)). Neutral politics: never frame India's northern border in a close shot (keep the camera south of Delhi, or a memo card covers the north); no border lines are the subject of any shot.
+- Map set (`sets/map.js`, `WD.P.map`): cameras in the set agent report (wide (2.4,2.9,305.4)→(-0.4,1,299); India close (0.62,1.32,300.42)→(0.66,0.98,299.85); Brazil close (-0.86,1.3,300.82)→(-0.96,0.98,300.25)). India is drawn with its full official outline (all of J&K and Ladakh, user 7 Dec 2026); the whole of India may be framed.
 - Wide map shot is a bit dark: exposure ~1.35 there.
